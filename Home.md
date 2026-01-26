@@ -1,0 +1,36 @@
+Welcome to the Scooter-Rental wiki!
+# 🛴 E-Scooter Rental System
+
+Welcome to the project wiki for the **City Centre E-Scooter Rental System**. This project is developed as part of the **COMP2913 Software Engineering Project** module.
+
+## 👥 The Team (Group [填入小组号])
+
+| Name | Role (Current Sprint) |
+|------|-----------------------|
+| [Sinan Wu] | **Scrum Master** |
+| [Zhonghan Ouyang] | Frontend |
+| [Ziyu Li] | Backend |
+| [Haoling Ying] | Testing |
+| [Siyuan Bai] | Document |
+
+## 📚 Documentation Index
+
+### 📅 Project Management
+* **[[Sprint 1 Plan]]** - Goals, backlog items, and task allocation for the first sprint.
+* **[[Meeting Minutes]]** - Records of all sprint planning, daily stand-ups, and review meetings.
+* **[[Team Contract]]** - Agreed working practices, communication channels, and Belbin roles.
+
+### 🛠 Technical Design
+* **[[System Architecture]]** - High-level overview of the Client-Server architecture.
+* **[[Database Schema]]** - ER diagrams and SQL structure.
+* **[[API Documentation]]** - Endpoints for the scooter rental service.
+
+### Quality Assurance
+* **[[Testing Strategy]]** - Unit testing and CI/CD workflows.
+
+---
+
+## Current Status: Sprint 1
+* **Focus:** Setting up the environment, user registration, and basic database.
+* **Timeline:** 2026/1/23 to 2026/3/9
+* **Kanban Board:** [Link to your GitHub Project Board]
