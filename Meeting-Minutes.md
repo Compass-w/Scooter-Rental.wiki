@@ -22,3 +22,15 @@
 ## Action Items
 * [ ] Create GitHub Issues for selected backlog items (All)
 * [ ] Complete Belbin assessment (All)
+
+# Sprint 1 - First Meeting
+**Date:** 2026-01-28
+**Location:** Teams
+**Attendance:**
+* [√] Sinan Wu (Scrum Master)
+* [√] Zhonghan Ouyang
+* [√] Ziyu Li
+* [√] Haoling Ying
+* [√] Siyuan Bai
+
+## Agenda
