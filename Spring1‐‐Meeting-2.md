@@ -1,4 +1,3 @@
-
 # Sprint 1 - Planning Meeting2
 **Date:** 2026-01-26 
 **Location:** Teams 
