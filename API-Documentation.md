@@ -20,13 +20,13 @@
 
 ---
 
-## 2. 认证模块 (Authentication)
+## 2. 用户管理模块 (User Management)
 
 **Backlog ID:** 1, 2, 3
 
 ### 2.1 用户注册 (Register)
 
-* **URL**: `/auth/register`
+* **URL**: `/users/register`
 * **Method**: `POST`
 * **Description**: 注册新用户账号。
 * **Request Body**:
@@ -55,7 +55,7 @@
 
 ### 2.2 用户登录 (Login)
 
-* **URL**: `/auth/login`
+* **URL**: `/users/login`
 * **Method**: `POST`
 * **Description**: 用户或管理员登录，返回 JWT Token。
 * **Request Body**:
