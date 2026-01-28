@@ -1,24 +1,24 @@
-# Sprint 1 - Planning Meeting 1
-**Date:** 2026-01-26
-**Location:** Teams
-**Attendance:**
-* [√] Sinan Wu (Scrum Master)
-* [√] Zhonghan Ouyang
-* [√] Ziyu Li
-* [√] Haoling Ying
-* [√] Siyuan Bai
+# 📝 Meeting Minutes & Agile Process
+Welcome to the record of our team's collaboration. We follow a simplified Scrum methodology, divided into three main Sprints and a Final Phase.
 
+This page serves as an index for all our:
 
-## Agenda
-1. Review Project Backlog
-2. Sprint 1 Goal Setting
-3. Task Allocation
+Sprint Planning Meetings: Defining goals and backlog items.
+Status Meetings: Short sync-ups on progress and blockers.
+Sprint Reviews: Demonstrating the MVP and gathering feedback.
 
-## Decisions
-* Selected Backlog ID 1 (User Login) and ID 4 (View Costs) for Sprint 1.
-* Zhonghan Ouyang will set up the Flask server.
-* Ziyu Li will design the database schema.
+## 🚀 Sprint 1: Project Initiation & Foundation
+Focus: Environment setup (Java/UniApp), Architecture design, Git workflow, and core MVP features (Login & Map).
 
-## Action Items
-* [ ] Create GitHub Issues for selected backlog items (All)
-* [ ] Complete Belbin assessment (All)
+*Record:
+[[Meeting 1]]
+[[Meeting 2]]
+
+## 🔄 Sprint 2: Core Development & Peer Review
+Focus: Expanding features (Booking logic), Database integration, and incorporating feedback from other groups.
+
+## 🛠️ Sprint 3: Refinement & Testing
+Focus: Finalizing "Nice-to-have" features, UI polishing, System Testing, and Deployment preparation.
+
+## 🏁 Final Phase: Delivery & Reflection
+Focus: Final presentation preparation and team retrospective.
