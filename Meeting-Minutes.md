@@ -10,7 +10,7 @@ This page serves as an index for all our:
 ## 🚀 Sprint 1: Project Initiation & Foundation
 Focus: Environment setup (Java/UniApp), Architecture design, Git workflow, and core MVP features (Login & Map).
 
-** Record:
+*Record:* 
 * [[Meeting 1]]
 * [[Meeting 2]]
 
