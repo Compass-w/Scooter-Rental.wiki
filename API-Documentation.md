@@ -1,244 +1,309 @@
 # 🛴 Scooter Rental System - API Documentation
 
-1. General Information
 
-​Base URL: http://localhost:8080/api
-​Authentication: Bearer Token (JWT)
-​Data Format: JSON
-​Standard Response Wrapper:
-All API responses follow this structure:
-jsonjson复制{
-  "code": 200,
-  "message": "success",
-  "data": {}
-}
+API Documentation & Frontend Integration Guide
 
-2. User Management Module
-​Backlog IDs: 1, 2, 3
+*Version 1.0*
 
-2.1 User Registration
-​Endpoint: POST /users/register
-​Purpose: Register a new user account
-​Request Body:
-jsonjson复制{
-  "username": "student1",
-  "password": "password123",
-  "email": "studentl@leeds.ac.uk",
-  "phone": "07123456789"
-}​Response:
-jsonjson复制{
-  "code": 200,
-  "message": "User registered successfully",
-  "data": {"userId": 101}
-}
+*February 2026*
 
-2.2 User Login
-​Endpoint: POST /users/login
-​Purpose: User or admin login, returns JWT Token
-​Request Body:
-jsonjson复制{
-  "username": "student1",
-  "password": "password123"
-}​Response:
-jsonjson复制{
-  "code": 200,
-  "data": {
-    "token": "eyJhbGciOiJIUzI1NiJ9...",
-    "userId": 101,
-    "role": "USER"
-  }
-}
+# 1. General Information
 
-3. Scooter Management Module
-​Backlog IDs: 16, 17, 18, 10
+**Base URL:** http://localhost:8080/api
 
-3.1 Get Available Scooters
-​Endpoint: GET /scooters/available
-​Permissions: User, Admin
-​Purpose: Get all scooters with AVAILABLE status for map display
-​Response:
-jsonjson复制{
-  "code": 200,
-  "data": [{
-    "id": 1,
-    "model": "Xiaomi Pro 2",
-    "latitude": 53.801277,
-    "longitude": -1.548567,
-    "batteryLevel": 85,
-    "status": "AVAILABLE",
-    "basePrice": 2.0,
-    "pricePerMin": 0.15
-  }]
-}
+**Authentication:** Bearer Token (JWT)
 
-3.2 Get Scooter Details
-​Endpoint: GET /scooters/{id}
-​Permissions: User, Admin
-​Purpose: Get detailed scooter information after scanning
-​Response:
-jsonjson复制{
-  "code": 200,
-  "data": {
-    "id": 1,
-    "model": "Xiaomi Pro",
-    "location": "Leeds Station",
-    "batteryLevel": 85,
-    "status": "AVAILABLE"
-  }
-}
+**Data Format:** JSON
 
-3.3 Admin Scooter Management
-​Endpoint: POST/PUT /admin/scooters
-​Permissions: Admin Only
-​Purpose: Add new scooters or update scooter status
-​Request Body:
-jsonjson复制{
-  "id": 1,
-  "model": "Ninebot Max",
-  "latitude": 53.801277,
-  "longitude": -1.548567,
-  "status": "MAINTENANCE"
-}
+**Standard Response Wrapper:**
 
-4. Booking & Rental Module
-​Backlog IDs: 4, 5, 6, 7, 8, 12, 22
+*All API responses are wrapped in the following structure:*
 
-4.1 Create Booking / Start Ride
-​Endpoint: POST /bookings/start
-​Permissions: User
-​Purpose: Start scooter rental and begin billing
-​Request Body:
-jsonjson复制{
-  "userId": 101,
-  "scooterId": 1,
-  "planType": "PAY_AS_YOU_GO"
-}​Response:
-jsonjson复制{
-  "code": 200,
-  "data": {
-    "bookingId": 5001,
-    "startTime": "2023-10-27T10:00:00"
-  }
-}
+|  |
+| --- |
+| { "code": 200, // 200: Success, 400: Client Error, 401: Unauthorized, 500: Server Error "message": "success", "data": { ... } // Specific business data } |
 
-4.2 End Ride & Payment
-​Endpoint: POST /bookings/{bookingId}/end
-​Permissions: User
-​Purpose: End ride and calculate payment
-​Request Body:
-jsonjson复制{
-  "endLatitude": 53.805000,
-  "endLongitude": -1.550000
-}​Response:
-jsonjson复制{
-  "code": 200,
-  "data": {
-    "bookingId": 5001,
-    "endTime": "2023-10-27T10:45:00",
-    "durationMinutes": 45,
-    "totalCost": 8.75,
-    "status": "COMPLETED"
-  }
-}
+# 2. User Management Module
 
-4.3 Get Booking History
-​Endpoint: GET /bookings/my
-​Permissions: User
-​Purpose: View personal booking history
-​Response:
-jsonjson复制{
-  "code": 200,
-  "data": [{
-    "bookingId": 4099,
-    "scooterModel": "Xiaomi Pro 2",
-    "startTime": "2023-10-20T14:00:00",
-    "totalCost": 5.00,
-    "status": "COMPLETED"
-  }]
-}
+**Backlog IDs:** 1, 2, 3
 
-5. Issue Reporting Module
-​Backlog IDs: 13, 14, 15
+## 2.1 User Registration
 
-5.1 Report Issue
-​Endpoint: POST /issues
-​Permissions: User
-​Purpose: Submit scooter malfunction reports
-​Request Body:
-jsonjson复制{
-  "userId": 101,
-  "scooterId": 1,
-  "description": "Brake is loose",
-  "category": "MECHANICAL"
-}
+|  |  |
+| --- | --- |
+| **URL** | /users/register |
+| **Method** | POST |
+| **Description** | Register a new user account. |
 
-5.2 Admin Get Issue List
-​Endpoint: GET /admin/issues
-​Permissions: Admin Only
-​Purpose: View all pending issues with priority sorting
+**Request Body:**
 
-6. Data Statistics Module (Admin)
-​Backlog IDs: 19, 20, 21
+|  |
+| --- |
+| { "username": "student1", "password": "password123", "email": "student1@leeds.ac.uk", "phone": "07123456789" } |
 
-6.1 Get Income Report
-​Endpoint: GET /admin/reports/income?type=daily
-​Permissions: Admin Only
-​Purpose: Get revenue data for charts
-​Response:
-jsonjson复制{
-  "code": 200,
-  "data": {
-    "labels": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
-    "values": [120.5, 150.0, 90.0, 200.0, 250.0, 300.0, 280.0],
-    "totalIncome": 1390.5
-  }
-}
+**Response:**
 
-7. Frontend Page Templates
+|  |
+| --- |
+| { "code": 200, "message": "User registered successfully", "data": { "userId": 101 } } |
 
-7.1 Home/Map Page Template
-​Page Name: Home/Map Page
-​User Goal: View nearby available scooter locations
-​UI Elements:
-Map Component
-Scan QR Code Button
-Profile Center Icon
-Refresh Button
-​Interaction Logic:
-Auto-load available scooters on page load
-Click scooter markers for details
-QR code scanning opens camera
-​Backend APIs:
-GET /scooters/available
-GET /users/info
-​Edge Cases:
-Default location when permission denied
-"No scooters nearby" message when empty
+## 2.2 User Login
 
-8. Implementation Guidelines
-Frontend Development
-Input validation with Regex patterns
-Loading animations and error prompts
-Password visibility toggle
-Backend Development
-BCrypt password hashing
-Standardized error responses (401, 400, 500)
-Architecture
-Request wrapper for token management
-Automatic login persistence
-Testing
-Credential validation tests
-Network failure scenarios
-Password hashing verification
-Documentation
-Password rules: uppercase, lowercase, numbers required
-Appendix
-Status Codes
-​200: Success
-​400: Client error (bad parameters)
-​401: Unauthorized
-​500: Server error
-Scooter Status Values
-​AVAILABLE: Ready for rental
-​IN_USE: Currently rented
-​MAINTENANCE: Unavailable for service
+|  |  |
+| --- | --- |
+| **URL** | /users/login |
+| **Method** | POST |
+| **Description** | User or admin login, returns JWT Token. |
+
+**Request Body:**
+
+|  |
+| --- |
+| { "username": "student1", "password": "password123" } |
+
+**Response:**
+
+|  |
+| --- |
+| { "code": 200, "data": { "token": "eyJhbGciOiJIUzI1NiJ9...", "userId": 101, "role": "USER" // or "ADMIN" } } |
+
+# 3. Scooter Management Module
+
+**Backlog IDs:** 16, 17, 18, 10
+
+## 3.1 Get Available Scooters
+
+|  |  |
+| --- | --- |
+| **URL** | /scooters/available |
+| **Method** | GET |
+| **Permission** | User, Admin |
+| **Description** | Get all scooters with AVAILABLE status for display on the UniApp map. |
+
+**Response:**
+
+|  |
+| --- |
+| { "code": 200, "data": [ { "id": 1, "model": "Xiaomi Pro 2", "latitude": 53.801277, "longitude": -1.548567, "batteryLevel": 85, "status": "AVAILABLE", "basePrice": 2.0, // Starting price "pricePerMin": 0.15 // Price per minute }, ... ] } |
+
+## 3.2 Get Scooter Details
+
+|  |  |
+| --- | --- |
+| **URL** | /scooters/{id} |
+| **Method** | GET |
+| **Permission** | User, Admin |
+| **Description** | Get detailed information and pricing for a specific scooter after scanning. |
+
+**Response:**
+
+|  |
+| --- |
+| { "code": 200, "data": { "id": 1, "model": "Xiaomi Pro 2", "location": "Leeds Station", "batteryLevel": 85, "status": "AVAILABLE" } } |
+
+## 3.3 [Admin] Manage Scooter (Add/Update)
+
+|  |  |
+| --- | --- |
+| **URL** | /admin/scooters |
+| **Method** | POST (Create) / PUT (Update) |
+| **Permission** | **Admin Only** |
+| **Description** | Add a new scooter or update scooter status (e.g., mark as under maintenance). |
+
+**Request Body:**
+
+|  |
+| --- |
+| { "id": 1, // Omit this field for creating new scooter "model": "Ninebot Max", "latitude": 53.801277, "longitude": -1.548567, "status": "MAINTENANCE" // AVAILABLE, IN\_USE, MAINTENANCE } |
+
+# 4. Booking & Rental Module
+
+**Backlog IDs:** 4, 5, 6, 7, 8, 12, 22
+
+## 4.1 Create Booking / Start Ride
+
+|  |  |
+| --- | --- |
+| **URL** | /bookings/start |
+| **Method** | POST |
+| **Permission** | User |
+| **Description** | User selects a scooter and starts billing. |
+
+**Request Body:**
+
+|  |
+| --- |
+| { "userId": 101, "scooterId": 1, "planType": "PAY\_AS\_YOU\_GO" // Options: PAY\_AS\_YOU\_GO, 1\_HOUR, 1\_DAY } |
+
+**Response:**
+
+|  |
+| --- |
+| { "code": 200, "data": { "bookingId": 5001, "startTime": "2023-10-27T10:00:00" } } |
+
+## 4.2 End Ride & Payment
+
+|  |  |
+| --- | --- |
+| **URL** | /bookings/{bookingId}/end |
+| **Method** | POST |
+| **Permission** | User |
+| **Description** | End the ride, system automatically calculates cost and completes payment (simulated). |
+
+**Request Body:**
+
+|  |
+| --- |
+| { "endLatitude": 53.805000, "endLongitude": -1.550000 } |
+
+**Response:**
+
+|  |
+| --- |
+| { "code": 200, "data": { "bookingId": 5001, "endTime": "2023-10-27T10:45:00", "durationMinutes": 45, "totalCost": 8.75, // Includes discount logic "status": "COMPLETED" } } |
+
+## 4.3 Get My Booking History
+
+|  |  |
+| --- | --- |
+| **URL** | /bookings/my |
+| **Method** | GET |
+| **Permission** | User |
+| **Description** | View personal booking history in user profile. |
+
+**Response:**
+
+|  |
+| --- |
+| { "code": 200, "data": [ { "bookingId": 4099, "scooterModel": "Xiaomi Pro 2", "startTime": "2023-10-20T14:00:00", "totalCost": 5.00, "status": "COMPLETED" } ] } |
+
+# 5. Issue Reporting Module
+
+**Backlog IDs:** 13, 14, 15
+
+## 5.1 Report Issue
+
+|  |  |
+| --- | --- |
+| **URL** | /issues |
+| **Method** | POST |
+| **Permission** | User |
+| **Description** | Submit feedback when user discovers a scooter malfunction. |
+
+**Request Body:**
+
+|  |
+| --- |
+| { "userId": 101, "scooterId": 1, "description": "Brake is loose", "category": "MECHANICAL" } |
+
+## 5.2 [Admin] Get Issue List
+
+|  |  |
+| --- | --- |
+| **URL** | /admin/issues |
+| **Method** | GET |
+| **Permission** | **Admin Only** |
+| **Description** | Admin views all pending issues, supports sorting by priority. |
+
+# 6. Data Statistics Module (Admin)
+
+**Backlog IDs:** 19, 20, 21
+
+## 6.1 Get Income Report
+
+|  |  |
+| --- | --- |
+| **URL** | /admin/reports/income |
+| **Method** | GET |
+| **Permission** | **Admin Only** |
+| **Parameters** | ?type=daily or ?type=weekly |
+| **Description** | Get revenue data for a specific time period for frontend charts. |
+
+**Response:**
+
+|  |
+| --- |
+| { "code": 200, "data": { "labels": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], "values": [120.5, 150.0, 90.0, 200.0, 250.0, 300.0, 280.0], "totalIncome": 1390.5 } } |
+
+# 7. Frontend Page Templates
+
+*This section provides standardized templates for each page, including page name, user goals, UI elements, interaction logic, backend requirements, and edge case handling.*
+
+## 7.1 Home/Map Page Template
+
+|  |  |
+| --- | --- |
+| **Page Name** | Home / Map Page |
+| **User Goal** | View nearby available scooter locations |
+
+**UI Elements:**
+
+* Map Component
+* Scan QR Code Button
+* Profile Center Icon
+* Refresh Button (or swipe to refresh)
+
+**Interaction Logic:**
+
+* On page load, automatically call GET /scooters/available
+* Click on scooter marker to show a bottom sheet with vehicle details card
+* Click scan QR code button to open device camera
+
+**Backend Requirements:**
+
+* API: GET /scooters/available, GET /users/info
+
+**Edge Case Handling:**
+
+* If location permission denied, display a default location (e.g., university main entrance)
+* If no scooters available, show a Toast message "No scooters nearby"
+
+# 8. Implementation Guidelines
+
+## 8.1 Frontend (UI) Development
+
+* Add input validation with Regex (for email/phone formats)
+* Add loading animations and Toast error prompts
+* Implement password &#x201C;show/hide&#x201D; toggle functionality
+
+## 8.2 Backend (Dev) Development
+
+* Use BCrypt to hash passwords in database
+* Standardize error response format (401 for invalid credentials, 400 for bad parameters, 500 for server errors)
+
+## 8.3 Architecture
+
+* Write a request.js wrapper to centralize Token storage handling
+* Implement uni.getStorageSync for automatic login persistence
+
+## 8.4 Testing (QA)
+
+* Test cases: correct credentials, incorrect credentials, network failure
+* Verify data to confirm passwords are properly hashed
+
+## 8.5 Documentation
+
+* Update API documentation with password validation rules (must contain uppercase, lowercase, and numbers)
+
+# Appendix
+
+## Status Codes Reference
+
+|  |  |
+| --- | --- |
+| **Code** | **Description** |
+| 200 | Success |
+| 400 | Client error (bad request parameters) |
+| 401 | Unauthorized (not logged in or invalid credentials) |
+| 500 | Server error |
+
+## Scooter Status Values
+
+|  |  |
+| --- | --- |
+| **Status** | **Description** |
+| AVAILABLE | Available for rental |
+| IN\_USE | Currently being used by another user |
+| MAINTENANCE | Under maintenance, unavailable for rental |
+
+*--- End of Documentation ---*
