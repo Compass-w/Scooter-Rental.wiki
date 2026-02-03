@@ -1,192 +1,119 @@
 # 🛴 Scooter Rental System - API Documentation
 
-## 1. 基础信息 (General Info)
+1. General Information
 
-* **Base URL**: `http://localhost:8080/api`
-* **Authentication**: Bearer Token (JWT)
-* **Data Format**: JSON
-* **Standard Response Wrapper**:
-所有接口返回的数据都包裹在以下结构中：
-```json
-{
-  "code": 200,        // 200: 成功, 400: 客户端错误, 401: 未登录, 500: 服务器错误
+​Base URL: http://localhost:8080/api
+​Authentication: Bearer Token (JWT)
+​Data Format: JSON
+​Standard Response Wrapper:
+All API responses follow this structure:
+jsonjson复制{
+  "code": 200,
   "message": "success",
-  "data": { ... }     // 具体业务数据
+  "data": {}
 }
 
-```
+2. User Management Module
+​Backlog IDs: 1, 2, 3
 
-
-
----
-
-## 2. 用户管理模块 (User Management)
-
-**Backlog ID:** 1, 2, 3
-
-### 2.1 用户注册 (Register)
-
-* **URL**: `/users/register`
-* **Method**: `POST`
-* **Description**: 注册新用户账号。
-* **Request Body**:
-```json
-{
+2.1 User Registration
+​Endpoint: POST /users/register
+​Purpose: Register a new user account
+​Request Body:
+jsonjson复制{
   "username": "student1",
   "password": "password123",
-  "email": "student1@leeds.ac.uk",
+  "email": "studentl@leeds.ac.uk",
   "phone": "07123456789"
-}
-
-```
-
-
-* **Response**:
-```json
-{
+}​Response:
+jsonjson复制{
   "code": 200,
   "message": "User registered successfully",
-  "data": { "userId": 101 }
+  "data": {"userId": 101}
 }
 
-```
-
-
-
-### 2.2 用户登录 (Login)
-
-* **URL**: `/users/login`
-* **Method**: `POST`
-* **Description**: 用户或管理员登录，返回 JWT Token。
-* **Request Body**:
-```json
-{
+2.2 User Login
+​Endpoint: POST /users/login
+​Purpose: User or admin login, returns JWT Token
+​Request Body:
+jsonjson复制{
   "username": "student1",
   "password": "password123"
-}
-
-```
-
-
-* **Response**:
-```json
-{
+}​Response:
+jsonjson复制{
   "code": 200,
   "data": {
     "token": "eyJhbGciOiJIUzI1NiJ9...",
     "userId": 101,
-    "role": "USER"  // 或者 "ADMIN"
+    "role": "USER"
   }
 }
 
-```
+3. Scooter Management Module
+​Backlog IDs: 16, 17, 18, 10
 
-
-
----
-
-## 3. 滑板车模块 (Scooter Management)
-
-**Backlog ID:** 16, 17, 18, 10
-
-### 3.1 获取地图车辆列表 (Get Available Scooters)
-
-* **URL**: `/scooters/available`
-* **Method**: `GET`
-* **Permission**: User, Admin
-* **Description**: 获取所有状态为 `AVAILABLE` 的滑板车，用于在 UniApp 地图上显示标记。
-* **Response**:
-```json
-{
+3.1 Get Available Scooters
+​Endpoint: GET /scooters/available
+​Permissions: User, Admin
+​Purpose: Get all scooters with AVAILABLE status for map display
+​Response:
+jsonjson复制{
   "code": 200,
-  "data": [
-    {
-      "id": 1,
-      "model": "Xiaomi Pro 2",
-      "latitude": 53.801277,
-      "longitude": -1.548567,
-      "batteryLevel": 85,
-      "status": "AVAILABLE",
-      "basePrice": 2.0,  // 起步价
-      "pricePerMin": 0.15 // 每分钟价格
-    },
-    ...
-  ]
+  "data": [{
+    "id": 1,
+    "model": "Xiaomi Pro 2",
+    "latitude": 53.801277,
+    "longitude": -1.548567,
+    "batteryLevel": 85,
+    "status": "AVAILABLE",
+    "basePrice": 2.0,
+    "pricePerMin": 0.15
+  }]
 }
 
-```
-
-
-
-### 3.2 获取车辆详情 (Get Scooter Details)
-
-* **URL**: `/scooters/{id}`
-* **Method**: `GET`
-* **Permission**: User, Admin
-* **Description**: 扫码后获取单个车辆的详细信息和价格。
-* **Response**:
-```json
-{
+3.2 Get Scooter Details
+​Endpoint: GET /scooters/{id}
+​Permissions: User, Admin
+​Purpose: Get detailed scooter information after scanning
+​Response:
+jsonjson复制{
   "code": 200,
   "data": {
     "id": 1,
-    "model": "Xiaomi Pro 2",
+    "model": "Xiaomi Pro",
     "location": "Leeds Station",
     "batteryLevel": 85,
     "status": "AVAILABLE"
   }
 }
 
-```
-
-
-
-### 3.3 [管理员] 管理车辆 (Add/Update Scooter)
-
-* **URL**: `/admin/scooters`
-* **Method**: `POST` (新增) / `PUT` (修改)
-* **Permission**: **Admin Only**
-* **Description**: 上架新车或修改车辆状态（如标记为维修中）。
-* **Request Body**:
-```json
-{
-  "id": 1, // 如果是新增则不需要此字段
+3.3 Admin Scooter Management
+​Endpoint: POST/PUT /admin/scooters
+​Permissions: Admin Only
+​Purpose: Add new scooters or update scooter status
+​Request Body:
+jsonjson复制{
+  "id": 1,
   "model": "Ninebot Max",
   "latitude": 53.801277,
   "longitude": -1.548567,
-  "status": "MAINTENANCE" // AVAILABLE, IN_USE, MAINTENANCE
+  "status": "MAINTENANCE"
 }
 
-```
+4. Booking & Rental Module
+​Backlog IDs: 4, 5, 6, 7, 8, 12, 22
 
-
-
----
-
-## 4. 订单与租赁 (Booking & Rental)
-
-**Backlog ID:** 4, 5, 6, 7, 8, 12, 22
-
-### 4.1 创建订单/开始用车 (Start Ride)
-
-* **URL**: `/bookings/start`
-* **Method**: `POST`
-* **Permission**: User
-* **Description**: 用户选择车辆并开始计费。
-* **Request Body**:
-```json
-{
+4.1 Create Booking / Start Ride
+​Endpoint: POST /bookings/start
+​Permissions: User
+​Purpose: Start scooter rental and begin billing
+​Request Body:
+jsonjson复制{
   "userId": 101,
   "scooterId": 1,
-  "planType": "PAY_AS_YOU_GO" // 选项: PAY_AS_YOU_GO, 1_HOUR, 1_DAY
-}
-
-```
-
-
-* **Response**:
-```json
-{
+  "planType": "PAY_AS_YOU_GO"
+}​Response:
+jsonjson复制{
   "code": 200,
   "data": {
     "bookingId": 5001,
@@ -194,116 +121,71 @@
   }
 }
 
-```
-
-
-
-### 4.2 结束用车/还车 (End Ride & Pay)
-
-* **URL**: `/bookings/{bookingId}/end`
-* **Method**: `POST`
-* **Permission**: User
-* **Description**: 结束行程，系统自动计算费用并完成支付（模拟）。
-* **Request Body**:
-```json
-{
+4.2 End Ride & Payment
+​Endpoint: POST /bookings/{bookingId}/end
+​Permissions: User
+​Purpose: End ride and calculate payment
+​Request Body:
+jsonjson复制{
   "endLatitude": 53.805000,
   "endLongitude": -1.550000
-}
-
-```
-
-
-* **Response**:
-```json
-{
+}​Response:
+jsonjson复制{
   "code": 200,
   "data": {
     "bookingId": 5001,
     "endTime": "2023-10-27T10:45:00",
     "durationMinutes": 45,
-    "totalCost": 8.75, // 已包含折扣逻辑
+    "totalCost": 8.75,
     "status": "COMPLETED"
   }
 }
 
-```
-
-
-
-### 4.3 获取我的历史订单 (My Bookings)
-
-* **URL**: `/bookings/my`
-* **Method**: `GET`
-* **Permission**: User
-* **Description**: 用户在个人中心查看历史行程。
-* **Response**:
-```json
-{
+4.3 Get Booking History
+​Endpoint: GET /bookings/my
+​Permissions: User
+​Purpose: View personal booking history
+​Response:
+jsonjson复制{
   "code": 200,
-  "data": [
-    {
-      "bookingId": 4099,
-      "scooterModel": "Xiaomi Pro 2",
-      "startTime": "2023-10-20T14:00:00",
-      "totalCost": 5.00,
-      "status": "COMPLETED"
-    }
-  ]
+  "data": [{
+    "bookingId": 4099,
+    "scooterModel": "Xiaomi Pro 2",
+    "startTime": "2023-10-20T14:00:00",
+    "totalCost": 5.00,
+    "status": "COMPLETED"
+  }]
 }
 
-```
+5. Issue Reporting Module
+​Backlog IDs: 13, 14, 15
 
-
-
----
-
-## 5. 故障上报 (Issues/Faults)
-
-**Backlog ID:** 13, 14, 15
-
-### 5.1 上报故障 (Report Issue)
-
-* **URL**: `/issues`
-* **Method**: `POST`
-* **Permission**: User
-* **Description**: 用户发现车辆有问题时提交反馈。
-* **Request Body**:
-```json
-{
+5.1 Report Issue
+​Endpoint: POST /issues
+​Permissions: User
+​Purpose: Submit scooter malfunction reports
+​Request Body:
+jsonjson复制{
   "userId": 101,
   "scooterId": 1,
   "description": "Brake is loose",
   "category": "MECHANICAL"
 }
 
-```
+5.2 Admin Get Issue List
+​Endpoint: GET /admin/issues
+​Permissions: Admin Only
+​Purpose: View all pending issues with priority sorting
 
+6. Data Statistics Module (Admin)
+​Backlog IDs: 19, 20, 21
 
-
-### 5.2 [管理员] 获取故障列表 (Get Issues)
-
-* **URL**: `/admin/issues`
-* **Method**: `GET`
-* **Permission**: **Admin Only**
-* **Description**: 管理员查看所有待处理的故障，支持按优先级排序。
-
----
-
-## 6. 数据统计 (Admin Statistics)
-
-**Backlog ID:** 19, 20, 21
-
-### 6.1 获取收入报表 (Get Income Report)
-
-* **URL**: `/admin/reports/income`
-* **Method**: `GET`
-* **Permission**: **Admin Only**
-* **Parameters**: `?type=daily` 或 `?type=weekly`
-* **Description**: 获取特定时间段的收入数据，用于前端绘制图表。
-* **Response**:
-```json
-{
+6.1 Get Income Report
+​Endpoint: GET /admin/reports/income?type=daily
+​Permissions: Admin Only
+​Purpose: Get revenue data for charts
+​Response:
+jsonjson复制{
   "code": 200,
   "data": {
     "labels": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
@@ -312,4 +194,51 @@
   }
 }
 
-```
+7. Frontend Page Templates
+
+7.1 Home/Map Page Template
+​Page Name: Home/Map Page
+​User Goal: View nearby available scooter locations
+​UI Elements:
+Map Component
+Scan QR Code Button
+Profile Center Icon
+Refresh Button
+​Interaction Logic:
+Auto-load available scooters on page load
+Click scooter markers for details
+QR code scanning opens camera
+​Backend APIs:
+GET /scooters/available
+GET /users/info
+​Edge Cases:
+Default location when permission denied
+"No scooters nearby" message when empty
+
+8. Implementation Guidelines
+Frontend Development
+Input validation with Regex patterns
+Loading animations and error prompts
+Password visibility toggle
+Backend Development
+BCrypt password hashing
+Standardized error responses (401, 400, 500)
+Architecture
+Request wrapper for token management
+Automatic login persistence
+Testing
+Credential validation tests
+Network failure scenarios
+Password hashing verification
+Documentation
+Password rules: uppercase, lowercase, numbers required
+Appendix
+Status Codes
+​200: Success
+​400: Client error (bad parameters)
+​401: Unauthorized
+​500: Server error
+Scooter Status Values
+​AVAILABLE: Ready for rental
+​IN_USE: Currently rented
+​MAINTENANCE: Unavailable for service
