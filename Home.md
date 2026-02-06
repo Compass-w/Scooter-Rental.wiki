@@ -24,7 +24,7 @@ Welcome to the project wiki for the **City Centre E-Scooter Rental System**. Thi
 * **[[System Architecture]]** - High-level overview of the Client-Server architecture.
 * **[[Database Schema]]** - ER diagrams and SQL structure.
 * **[[API Documentation]]** - Endpoints for the scooter rental service.
-* **[Design Descriptions]** - Detailed activity diagrams and process logic.
+* **[Design Descriptions](Design-Descriptions)** - Detailed activity diagrams and process logic.
 
 ### Quality Assurance
 * **[[Testing Strategy]]** - Unit testing and CI/CD workflows.
