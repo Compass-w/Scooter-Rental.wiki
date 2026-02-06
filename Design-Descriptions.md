@@ -1,0 +1,3 @@
+<img width="628" height="2231" alt="2" src="https://github.com/user-attachments/assets/834ddb18-fd9f-4b0b-9a92-363b4a99c4ed" />
+
+This activity diagram illustrates the core business process of the E-Scooter Rental System, focusing on the user journey from selecting a vehicle to completing the payment. It is designed to guide the development of the booking feature and serves as the basis for designing comprehensive test cases (including happy paths and edge cases).
