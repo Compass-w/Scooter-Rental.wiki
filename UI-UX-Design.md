@@ -1,9 +1,9 @@
 # 用户端 (User App / Mobile Web)
 
 **目标用户：** 学生、教职工、游客
-**设计原则：** 响应式、无障碍设计
+**设计原则：** 响应式 (Responsive [ID: 24])、无障碍设计 (Accessibility [ID: 25])
 
-**## 1. 启动与登录页 (Landing & Auth Page)**
+## 1. 启动与登录页 (Landing & Auth Page)
 
 **核心功能:**
 *   **用户登录/注册 (User Login/Register):** 输入邮箱/密码登录 [ID: 1]。
@@ -13,7 +13,7 @@
 *   **生物识别登录 (Biometric Login):** 模拟指纹或 FaceID 登录（前端 mock 即可）。
 *   **单点登录集成 (SSO Integration):** “使用校园 ID 登录”，模拟 OAuth 流程。
 
-**## 2. 主页与地图找车 (Home & Map Dashboard)**
+## 2. 主页与地图找车 (Home & Map Dashboard)
 
 **核心功能:**
 *   **可视化地图 (Visual Map):** 全屏地图展示 5 个滑板车停放点 [ID: 18]。
@@ -25,7 +25,7 @@
 *   **地理围栏显示 (Geo-fencing Display):** 地图上用红色半透明遮罩显示“禁行区域”。
 *   **智能推荐 (Smart Recommendation):** 顶部提示“最近滑板车：步行2分钟”。
 
-**## 3. 车辆详情与预订页 (Booking & Options)**
+## 3. 车辆详情与预订页 (Booking & Options)
 
 **核心功能:**
 *   **车辆详情 (Scooter Details):** 显示 ID、型号、当前电量。
@@ -40,7 +40,7 @@
 *   **碳排放节省预览 (CO2 Saved Preview):** “此行程预计节省 0.5kg 碳排放”。
 *   **动态定价 (Dynamic Pricing):** “高峰时段定价” 展示（高峰期价格略高，展示系统复杂性）。
 
-**## 4. 行程中与控制页 (Active Ride Dashboard)**
+## 4. 行程中与控制页 (Active Ride Dashboard)
 
 **核心功能:**
 *   **状态更新 (Status Update):** 此时后端将车辆状态从“可用”改为“不可用” [ID: 10]。
@@ -52,7 +52,7 @@
 *   **虚拟钥匙 (Virtual Key):** 一个大的“上锁/解锁”按钮（模拟蓝牙开锁）。
 *   **紧急按钮 (Emergency Button):** 一键呼叫校园安保或客服。
 
-**## 5. 个人中心 (User Profile)**
+## 5. 个人中心 (User Profile)
 
 **核心功能:**
 *   **预订历史 (Booking History):** 查看过往订单，支持查看电子收据 [ID: 8]。
@@ -63,12 +63,12 @@
 *   **游戏化成就 (Gamification (Achievements)):** 勋章系统，如“环保卫士”。
 *   **使用统计 (Usage Stats):** 图表展示“我的每周骑行时长”，配合 [ID: 22] 证明自己是常客。
 
-**# 管理员与员工端 (Admin Dashboard / Web)**
+# 管理员与员工端 (Admin Dashboard / Web)
 
 **目标用户：** 运营经理、维修工
 **设计原则：** 数据可视化、高效率
 
-**## 1. 数据概览大屏 (Analytics Dashboard)**
+## 1. 数据概览大屏 (Analytics Dashboard)
 
 **核心功能:**
 *   **财务统计 (Financial Stats):** 表格展示周收入 [ID: 19] 和日收入 [ID: 20]。
@@ -79,7 +79,7 @@
 *   **热力图 (Heatmap):** 地图热力图，展示借车和还车的高频区域。
 *   **导出数据 (Export Data):** “导出为 CSV/PDF”按钮。
 
-**## 2. 车辆与费率管理 (Fleet Management)**
+## 2. 车辆与费率管理 (Fleet Management)
 
 **核心功能:**
 *   **滑板车配置 (Scooter Configuration):** 添加/编辑车辆信息，设置基础费率 [ID: 16]。
@@ -89,7 +89,7 @@
 *   **低电量警报 (Battery Alert):** 自动筛选出电量 < 20% 的车，生成“需充电列表”。
 *   **维护日志 (Maintenance Logs):** 记录每辆车的维修历史。
 
-**## 3. 故障处理中心 (Issue Tracker)**
+## 3. 故障处理中心 (Issue Tracker)
 
 **核心功能:**
 *   **反馈列表 (Feedback List):** 列表显示用户提交的故障 [ID: 13]。
@@ -100,7 +100,7 @@
 *   **工作流状态 (Workflow Status):** 故障状态流转：已报告 -> 处理中 -> 已修复。
 *   **自动分配 (Auto-Assign):** 根据故障类型自动分配给维修人员。
 
-**## 4. 员工柜台模式 (Staff POS Mode)**
+## 4. 员工柜台模式 (Staff POS Mode)
 
 **核心功能:**
 *   **现场租车 (Walk-in Booking):** 管理员代替未注册用户下单 [ID: 9]。
