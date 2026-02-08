@@ -14,6 +14,7 @@ Focus: Environment setup (Java/UniApp), Architecture design, Git workflow, and c
 * [[Spring1--Meeting 1]]
 * [[Spring1--Meeting 2]]
 * [[Spring1--Meeting 3]]
+* [[Spring1--Meeting 4]]
 
 ## 🔄 Sprint 2: Core Development & Peer Review
 Focus: Expanding features (Booking logic), Database integration, and incorporating feedback from other groups.
