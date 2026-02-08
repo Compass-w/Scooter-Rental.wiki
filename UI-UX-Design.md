@@ -1,4 +1,4 @@
-**# 用户端 (User App / Mobile Web)**
+# 用户端 (User App / Mobile Web)
 
 **目标用户：** 学生、教职工、游客
 **设计原则：** 响应式、无障碍设计
