@@ -3,7 +3,7 @@ Welcome to the Scooter-Rental wiki!
 
 Welcome to the project wiki for the **City Centre E-Scooter Rental System**. This project is developed as part of the **COMP2913 Software Engineering Project** module.
 
-## 👥 The Team (Group [填入小组号])
+## 👥 Group404 (Group 9)
 
 | Name | Role (Current Sprint) |
 |------|-----------------------|
