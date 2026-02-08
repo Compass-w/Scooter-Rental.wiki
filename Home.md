@@ -35,4 +35,4 @@ Welcome to the project wiki for the **City Centre E-Scooter Rental System**. Thi
 ## Current Status: Sprint 1
 * **Focus:** Setting up the environment, user registration, and basic database.
 * **Timeline:** 2026/1/23 to 2026/3/9
-* **Kanban Board:** [[Link to your GitHub Project Board]](https://github.com/users/Compass-w/projects/1)
+* **Kanban Board:** [[Link to Project Board1]](https://github.com/users/Compass-w/projects/1)
