@@ -29,6 +29,7 @@ Welcome to the project wiki for the **City Centre E-Scooter Rental System**. Thi
 
 ### Quality Assurance
 * **[[Testing Strategy]]** - Unit testing and CI/CD workflows.
+* **[[Sprint 1 Testing Report]]** - Detailed log of registration bugs (BUG-001, BUG-002) and regression testing results.
 
 ---
 
