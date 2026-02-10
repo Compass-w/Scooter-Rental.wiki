@@ -1,13 +1,9 @@
-<html xmlns:o="urn:schemas-microsoft-com:office:office"
-xmlns:w="urn:schemas-microsoft-com:office:word"
-xmlns:m="http://schemas.microsoft.com/office/2004/12/omml"
-xmlns="http://www.w3.org/TR/REC-html40"><head></head>
-Test ID | Scenario | Status | Related Bug ID
--- | -- | -- | --
-TC-001 | User Registration Flow | ❌ FAIL | BUG-001
-TC-002 | Password Field Validation | ❌ FAIL | BUG-002
+<head></head>
+Test Case ID | Feature | Status | Defect ID | Note
+-- | -- | -- | -- | --
+TC-001 | User Registration | ❌ FAIL | BUG-001 | Critical blocker. User cannot proceed after checking TOS.
 
-</html>
+
 
 
 BUG-001: Unable to complete registration after accepting Terms of Service
@@ -24,6 +20,14 @@ BUG-001: Unable to complete registration after accepting Terms of Service
 •	Actual Result: The page does not redirect. The system displays an error/tooltip prompting the user to check the Terms of Service again.
 •	Evidence:
 <img width="400" height="215" alt="image" src="https://github.com/user-attachments/assets/21102bfc-3df7-4571-b57a-d6e5f51c61d7" />
+
+
+<head></head>
+Test Case ID | Feature | Status | Defect ID | Note
+-- | -- | -- | -- | --
+TC-001 (Re-test) | User Registration | ✅ PASS | - | Regression Passed. User can now register successfully.
+TC-002 | Password Validation | ❌ FAIL | BUG-002 | New issue found in UI tooltip.
+
 
 
 BUG-002: False error message "Missing required fields" on Password input
