@@ -145,6 +145,284 @@ JSON
   }
 }
 ```
+3.2 Update User Profile
+
+- URL: /{id} (e.g., /api/users/101)
+- Method: PUT
+- Permission: User (Self), Admin
+- Description: Update the authenticated user's editable profile fields.
+
+Request Body:
+
+    {
+      "username": "student1_new",
+      "email": "new@leeds.ac.uk",
+      "phone": "07999000111",
+      "city": "Leeds"
+    }
+
+Response (200 OK):
+
+    {
+      "code": 200,
+      "message": "Profile updated",
+      "data": {
+        "userId": 101,
+        "username": "student1_new",
+        "email": "new@leeds.ac.uk",
+        "phone": "07999000111",
+        "city": "Leeds",
+        "role": "customer",
+        "createdAt": "2026-02-06T10:00:00"
+      }
+    }
+
+---
+
+3.3 Get Ride Statistics
+
+- URL: /{id}/stats (e.g., /api/users/101/stats?period=Month)
+- Method: GET
+- Permission: User (Self), Admin
+- Description: Returns aggregate ride statistics and a breakdown for the selected time period. Used to populate the profile header stats strip and period toggle.
+
+Response (200 OK):
+
+    {
+      "code": 200,
+      "message": "Success",
+      "data": {
+        "totalRides": 47,
+        "totalKm": 213,
+        "co2Saved": 38.4,
+        "totalSpent": "94.20",
+        "periodRides": 12,
+        "periodKm": 67,
+        "periodSpent": "26.80",
+        "periodAvgDuration": 22
+      }
+    }
+
+---
+
+3.4 Get Wallet
+
+- URL: /{id}/wallet (e.g., /api/users/101/wallet)
+- Method: GET
+- Permission: User (Self), Admin
+- Description: Returns the user's wallet balance, auto top-up preference, and list of saved payment cards.
+
+Response (200 OK):
+
+    {
+      "code": 200,
+      "message": "Success",
+      "data": {
+        "balance": "12.50",
+        "autoTopUp": true,
+        "paymentMethods": [
+          {
+            "cardId": "c1",
+            "brand": "Visa",
+            "last4": "4242",
+            "expires": "08/27",
+            "isDefault": true
+          },
+          {
+            "cardId": "c2",
+            "brand": "Mastercard",
+            "last4": "1234",
+            "expires": "03/26",
+            "isDefault": false
+          }
+        ]
+      }
+    }
+
+---
+
+3.5 Add Payment Card
+
+- URL: /{id}/wallet/cards (e.g., /api/users/101/wallet/cards)
+- Method: POST
+- Permission: User (Self)
+- Description: Add a new payment card to the user's wallet.
+
+    {
+      "number": "4111111111111111",
+      "expires": "12/28",
+      "cvv": "123"
+    }
+
+Response (201 Created):
+
+    {
+      "code": 201,
+      "message": "Card added",
+      "data": {
+        "cardId": "c3",
+        "brand": "Visa",
+        "last4": "1111",
+        "expires": "12/28",
+        "isDefault": false
+      }
+    }
+
+3.6 Set Default Payment Card
+
+- URL: /{id}/wallet/cards/{cardId}/default (e.g., /api/users/101/wallet/cards/c2/default)
+- Method: PATCH
+- Permission: User (Self)
+- Description: Set a saved card as the default payment method. Automatically unsets the previous default.
+
+Response (200 OK):
+
+    {
+      "code": 200,
+      "message": "Default card updated",
+      "data": null
+    }
+
+---
+
+3.7 Remove Payment Card
+
+- URL: /{id}/wallet/cards/{cardId} (e.g., /api/users/101/wallet/cards/c2)
+- Method: DELETE
+- Permission: User (Self)
+- Description: Remove a saved payment card. The default card cannot be deleted unless another card is set as default first.
+
+Response (200 OK):
+
+    {
+      "code": 200,
+      "message": "Card removed",
+      "data": null
+    }
+
+---
+
+3.8 Get Recent Trips
+
+- URL: /{id}/trips (e.g., /api/users/101/trips?limit=3)
+- Method: GET
+- Permission: User (Self), Admin
+- Description: Returns the user's most recent completed scooter trips.
+
+Response (200 OK):
+
+    {
+      "code": 200,
+      "message": "Success",
+      "data": {
+        "items": [
+          {
+            "tripId": 1,
+            "from": "King's Cross",
+            "to": "Shoreditch",
+            "date": "2026-03-10T09:30:00",
+            "duration": 24,
+            "km": 3.2,
+            "cost": "4.80",
+            "status": "completed",
+            "cardLast4": "4242"
+          }
+        ]
+      }
+    }
+
+---
+
+3.9 Get Bookings
+
+- URL: /{id}/bookings (e.g., /api/users/101/bookings?status=upcoming)
+- Method: GET
+- Permission: User (Self), Admin
+- Description: Returns the user's bookings filtered by status.
+
+Response (200 OK) — upcoming:
+
+    {
+      "code": 200,
+      "message": "Success",
+      "data": {
+        "items": [
+          {
+            "bookingId": 101,
+            "from": "Victoria",
+            "to": "Hyde Park Corner",
+            "date": "2026-03-12T09:30:00",
+            "cost": "3.20",
+            "status": "upcoming"
+          }
+        ]
+      }
+    }
+
+---
+
+3.10 Cancel Booking
+
+- URL: /{id}/bookings/{bookingId}/cancel (e.g., /api/users/101/bookings/101/cancel)
+- Method: POST
+- Permission: User (Self)
+- Description: Cancel an upcoming booking. A £1.00 cancellation fee applies if cancelled less than 1 hour before the scheduled time.
+
+Response (200 OK):
+
+    {
+      "code": 200,
+      "message": "Booking cancelled",
+      "data": null
+    }
+
+---
+
+3.11 Get User Settings
+
+- URL: /{id}/settings (e.g., /api/users/101/settings)
+- Method: GET
+- Permission: User (Self)
+- Description: Returns the user's notification and privacy toggle preferences.
+
+Response (200 OK):
+
+    {
+      "code": 200,
+      "message": "Success",
+      "data": {
+        "notifications": true,
+        "emailNotif": false,
+        "location": true,
+        "dataShare": true,
+        "autoTopUp": false
+      }
+    }
+
+---
+
+3.12 Update User Settings
+
+- URL: /{id}/settings (e.g., /api/users/101/settings)
+- Method: PATCH
+- Permission: User (Self)
+- Description: Update one or more setting toggles. Only the fields provided will be changed.
+
+    {
+      "notifications": false,
+      "autoTopUp": true
+    }
+
+Response (200 OK):
+
+    {
+      "code": 200,
+      "message": "Settings updated",
+      "data": null
+    }
+
+
+
 
 ------
 
