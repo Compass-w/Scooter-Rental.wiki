@@ -1,107 +1,129 @@
-# 用户端 (User App / Mobile Web)
+# User App / Mobile Web
 
-**目标用户：** 学生、教职工、游客
-**设计原则：** 响应式 (Responsive [ID: 24])、无障碍设计 (Accessibility [ID: 25])
+**Target Users:** Students, Staff, Tourists  
+**Design Principles:** Responsive [ID: 24], Accessibility [ID: 25]
 
-## 1. 启动与登录页 (Landing & Auth Page)
+## 1. Landing & Auth Page
 
-**核心功能:**
-*   **用户登录/注册 (User Login/Register):** 输入邮箱/密码登录 [ID: 1]。
-*   **无障碍切换 (Accessibility Toggle):** 顶部设置按钮，一键切换“高对比度模式”或“大字体模式” [ID: 25]。
+**Core Features:**
+* **User Login/Register:** Login via email/password [ID: 1].
+* **Accessibility Toggle:** Top settings button, one-click switch to "High Contrast Mode" or "Large Text Mode" [ID: 25].
 
-**✨ 高分加分项 (Distinction Features):**
-*   **生物识别登录 (Biometric Login):** 模拟指纹或 FaceID 登录（前端 mock 即可）。
-*   **单点登录集成 (SSO Integration):** “使用校园 ID 登录”，模拟 OAuth 流程。
+**✨ Distinction Features:**
+* **Biometric Login:** Simulated fingerprint or FaceID login (frontend mock only).
+* **SSO Integration:** "Login with Campus ID", simulating OAuth flow.
 
-## 2. 主页与地图找车 (Home & Map Dashboard)
+### Wireframes
+<img width="682" height="1080" alt="Landing Page Wireframe" src="https://github.com/user-attachments/assets/f7f0dcba-2e1b-46ae-9bc4-83cf7f5e7ed4" />
 
-**核心功能:**
-*   **可视化地图 (Visual Map):** 全屏地图展示 5 个滑板车停放点 [ID: 18]。
-*   **滑板车列表 (Scooter List):** 点击底部抽屉，以列表模式显示车辆状态（可用/位置）[ID: 17]。
-*   **筛选 (Filter):** 筛选只显示“可用”的车辆。
+---
 
-**✨ 高分加分项 (Distinction Features):**
-*   **实时电量 (Real-time Battery Level):** 地图上的图标带有电量环（如：绿色圈代表 >80% 电量）。
-*   **地理围栏显示 (Geo-fencing Display):** 地图上用红色半透明遮罩显示“禁行区域”。
-*   **智能推荐 (Smart Recommendation):** 顶部提示“最近滑板车：步行2分钟”。
+## 2. Home & Map Dashboard
 
-## 3. 车辆详情与预订页 (Booking & Options)
+**Core Features:**
+* **Visual Map:** Full-screen map displaying 5 scooter parking locations [ID: 18].
+* **Scooter List:** Click the bottom drawer to display vehicle status (available/location) in a list mode [ID: 17].
+* **Filter:** Filter to show only "Available" scooters.
 
-**核心功能:**
-*   **车辆详情 (Scooter Details):** 显示 ID、型号、当前电量。
-*   **选择租赁时长 (Select Hire Period):** 提供下拉菜单或卡片选择：1小时, 4小时, 1天, 1周 [ID: 4, 5]。
-*   **费用计算器 (Cost Calculator):** 根据选择的时长动态显示价格 [ID: 4]。
-*   **支付方式 (Payment Method):**
-    *   使用已保存的银行卡 [ID: 2]。
-    *   输入新卡号进行模拟支付 [ID: 6]。
-*   **折扣逻辑 (Discount Logic):** 自动检测用户身份（学生/老人）或历史频次，显示“10% 折扣已应用” [ID: 22]。
+**✨ Distinction Features:**
+* **Real-time Battery Level:** Icons on the map have battery rings (e.g., green ring represents >80% battery).
+* **Geo-fencing Display:** Red semi-transparent overlay on the map showing "No-ride zones".
+* **Smart Recommendation:** Top prompt "Nearest scooter: 2 mins walk".
 
-**✨ 高分加分项 (Distinction Features):**
-*   **碳排放节省预览 (CO2 Saved Preview):** “此行程预计节省 0.5kg 碳排放”。
-*   **动态定价 (Dynamic Pricing):** “高峰时段定价” 展示（高峰期价格略高，展示系统复杂性）。
+### Wireframes
+<img width="682" height="4004" alt="Home Dashboard Wireframe" src="https://github.com/user-attachments/assets/682b111d-0c24-4dac-bc93-6d108f072e08" />
 
-## 4. 行程中与控制页 (Active Ride Dashboard)
+---
 
-**核心功能:**
-*   **状态更新 (Status Update):** 此时后端将车辆状态从“可用”改为“不可用” [ID: 10]。
-*   **计时器 (Timer):** 倒计时显示剩余租用时间。
-*   **延长预订 (Extend Booking):** “加时”按钮，延长租用时间并补款 [ID: 11]。
-*   **上报故障 (Report Issue):** 遇到故障点击报错，填写描述并提交 [ID: 13]。
+## 3. Booking & Options
 
-**✨ 高分加分项 (Distinction Features):**
-*   **虚拟钥匙 (Virtual Key):** 一个大的“上锁/解锁”按钮（模拟蓝牙开锁）。
-*   **紧急按钮 (Emergency Button):** 一键呼叫校园安保或客服。
+**Core Features:**
+* **Scooter Details:** Display ID, model, and current battery level.
+* **Select Hire Period:** Provide dropdown menu or cards to select: 1 hour, 4 hours, 1 day, 1 week [ID: 4, 5].
+* **Cost Calculator:** Dynamically display price based on the selected duration [ID: 4].
+* **Payment Method:**
+    * Use saved bank card [ID: 2].
+    * Enter new card number for simulated payment [ID: 6].
+* **Discount Logic:** Automatically detect user identity (student/senior) or historical frequency, displaying "10% discount applied" [ID: 22].
 
-## 5. 个人中心 (User Profile)
+**✨ Distinction Features:**
+* **CO2 Saved Preview:** "This trip is estimated to save 0.5kg of CO2 emissions".
+* **Dynamic Pricing:** Display "Peak hour pricing" (prices are slightly higher during peak times, demonstrating system complexity).
 
-**核心功能:**
-*   **预订历史 (Booking History):** 查看过往订单，支持查看电子收据 [ID: 8]。
-*   **取消预订 (Cancel Booking):** 对于未开始的预约进行取消 [ID: 12]。
-*   **钱包/银行卡 (Wallet/Cards):** 管理绑定的银行卡信息 [ID: 2]，需确保存储安全（如显示 **** 1234）[ID: 3]。
+---
 
-**✨ 高分加分项 (Distinction Features):**
-*   **游戏化成就 (Gamification (Achievements)):** 勋章系统，如“环保卫士”。
-*   **使用统计 (Usage Stats):** 图表展示“我的每周骑行时长”，配合 [ID: 22] 证明自己是常客。
+## 4. Active Ride Dashboard
 
-# 管理员与员工端 (Admin Dashboard / Web)
+**Core Features:**
+* **Status Update:** The backend will change the vehicle status from "Available" to "Unavailable" at this time [ID: 10].
+* **Timer:** Countdown timer displaying remaining rental time.
+* **Extend Booking:** "Extend" button to increase rental time and pay the difference [ID: 11].
+* **Report Issue:** Click to report an issue when encountering a fault, fill in the description, and submit [ID: 13].
 
-**目标用户：** 运营经理、维修工
-**设计原则：** 数据可视化、高效率
+**✨ Distinction Features:**
+* **Virtual Key:** A large "Lock/Unlock" button (simulating Bluetooth unlock).
+* **Emergency Button:** One-click call to campus security or customer service.
 
-## 1. 数据概览大屏 (Analytics Dashboard)
+---
 
-**核心功能:**
-*   **财务统计 (Financial Stats):** 表格展示周收入 [ID: 19] 和日收入 [ID: 20]。
-*   **图表绘制 (Graphical Plot):** 使用 ECharts 或 Chart.js 绘制收入折线图/柱状图 [ID: 21]。
-*   **热门选择 (Popular Choice):** 统计哪个租赁时段（1小时 vs 1天）最受欢迎 [ID: 19, 20]。
+## 5. User Profile
 
-**✨ 高分加分项 (Distinction Features):**
-*   **热力图 (Heatmap):** 地图热力图，展示借车和还车的高频区域。
-*   **导出数据 (Export Data):** “导出为 CSV/PDF”按钮。
+**Core Features:**
+* **Booking History:** View past orders, supports viewing electronic receipts [ID: 8].
+* **Cancel Booking:** Cancel reservations that have not yet started [ID: 12].
+* **Wallet/Cards:** Manage bound bank card information [ID: 2], ensuring storage security (e.g., displaying **** 1234) [ID: 3].
 
-## 2. 车辆与费率管理 (Fleet Management)
+**✨ Distinction Features:**
+* **Gamification (Achievements):** Badge system, such as "Eco Guardian".
+* **Usage Stats:** Charts displaying "My weekly ride duration", cooperating with [ID: 22] to prove frequent user status.
 
-**核心功能:**
-*   **滑板车配置 (Scooter Configuration):** 添加/编辑车辆信息，设置基础费率 [ID: 16]。
-*   **状态覆盖 (Status Override):** 强制更改车辆状态（如远程锁车）[ID: 10]。
+<br>
 
-**✨ 高分加分项 (Distinction Features):**
-*   **低电量警报 (Battery Alert):** 自动筛选出电量 < 20% 的车，生成“需充电列表”。
-*   **维护日志 (Maintenance Logs):** 记录每辆车的维修历史。
+# Admin Dashboard / Web
 
-## 3. 故障处理中心 (Issue Tracker)
+**Target Users:** Operations Managers, Maintenance Staff  
+**Design Principles:** Data Visualization, High Efficiency
 
-**核心功能:**
-*   **反馈列表 (Feedback List):** 列表显示用户提交的故障 [ID: 13]。
-*   **优先级排序 (Priority Sorting):** 自动/手动标记优先级 [ID: 14]。
-*   **高优先级视图 (High Priority View):** 快速筛选所有“高优先级”的紧急故障 [ID: 15]。
+## 1. Analytics Dashboard
 
-**✨ 高分加分项 (Distinction Features):**
-*   **工作流状态 (Workflow Status):** 故障状态流转：已报告 -> 处理中 -> 已修复。
-*   **自动分配 (Auto-Assign):** 根据故障类型自动分配给维修人员。
+**Core Features:**
+* **Financial Stats:** Table displaying weekly revenue [ID: 19] and daily revenue [ID: 20].
+* **Graphical Plot:** Use ECharts or Chart.js to draw revenue line/bar charts [ID: 21].
+* **Popular Choice:** Statistics on which rental period (1 hour vs 1 day) is the most popular [ID: 19, 20].
 
-## 4. 员工柜台模式 (Staff POS Mode)
+**✨ Distinction Features:**
+* **Heatmap:** Map heatmap, displaying high-frequency areas for renting and returning scooters.
+* **Export Data:** "Export to CSV/PDF" button.
 
-**核心功能:**
-*   **现场租车 (Walk-in Booking):** 管理员代替未注册用户下单 [ID: 9]。
-*   **发送确认 (Send Confirmation):** 输入用户邮箱，手动发送预订确认信 [ID: 7]。
+---
+
+## 2. Fleet Management
+
+**Core Features:**
+* **Scooter Configuration:** Add/edit vehicle information, set base rates [ID: 16].
+* **Status Override:** Forcibly change vehicle status (e.g., remote lock) [ID: 10].
+
+**✨ Distinction Features:**
+* **Battery Alert:** Automatically filter out scooters with < 20% battery, generating a "Needs charging list".
+* **Maintenance Logs:** Record the maintenance history of each vehicle.
+
+---
+
+## 3. Issue Tracker
+
+**Core Features:**
+* **Feedback List:** List displaying faults submitted by users [ID: 13].
+* **Priority Sorting:** Automatically/manually mark priority [ID: 14].
+* **High Priority View:** Quickly filter all "High Priority" urgent faults [ID: 15].
+
+**✨ Distinction Features:**
+* **Workflow Status:** Fault status transition: Reported -> In Progress -> Fixed.
+* **Auto-Assign:** Automatically assign to maintenance staff based on the type of fault.
+
+---
+
+## 4. Staff POS Mode
+
+**Core Features:**
+* **Walk-in Booking:** Administrator places orders on behalf of unregistered users [ID: 9].
+* **Send Confirmation:** Enter the user's email to manually send a booking confirmation email [ID: 7].
