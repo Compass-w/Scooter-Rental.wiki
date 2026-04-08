@@ -1,7 +1,7 @@
 # Sprint 2 Plan: Core Booking Flow & Personal Profile
 
 **Duration:** 2026-03-31 to 2026-04-13
-**Sprint Goal:**The focus of this sprint is to implement the core scooter booking functionality, develop the scooter rental details page, and refine the personal profile page.
+**Sprint Goal:** The focus of this sprint is to implement the core scooter booking functionality, develop the scooter rental details page, and refine the personal profile page.
 
 ---
 
@@ -45,15 +45,15 @@
 * [x] **Personal Profile UI** Refine the layout, styling, and data-binding of the personal homepage, populating it with real user data.
 
 ### 3.4 Testing & QA
-* [x] **API Testing**Execute Postman integration tests for the new profile and booking endpoints.
+* [x] **API Testing** Execute Postman integration tests for the new profile and booking endpoints.
 * [x] **UI/E2E Testing:** Verify the end-to-end booking flow and check UI rendering on the rental details page across different screen sizes.
 ---
 
 ## 4. Definition of Done (DoD)
 
 A task is considered "Done" when:
-1.  **Code Quality:**Code is pushed to the main/dev branch and passes the GitHub Actions build.
-2.  **Functionality:**User can successfully view scooter details, complete a booking, and see their updated data on the personal profile.
+1.  **Code Quality:** Code is pushed to the main/dev branch and passes the GitHub Actions build.
+2.  **Functionality:** User can successfully view scooter details, complete a booking, and see their updated data on the personal profile.
 3.  **Documentation:** API specifications for bookings and updated ER diagrams are published in the Wiki.
 4.  **Testing:** Booking and profile APIs pass Postman integration tests and are verified with a "Success" status in the Sprint 2 Test Report.
 
