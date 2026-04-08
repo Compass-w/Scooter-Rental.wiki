@@ -1,4 +1,4 @@
-# Sprint 1 - Planning Meeting 8
+# Sprint 2 - Planning Meeting 1
 
 **Date:** 2026-04-02
 **Location:** online
@@ -20,8 +20,8 @@ The team reviewed the recent implementations of the active ride dashboard and in
 Finalize core feature implementation, integrate real data into user profiles, and complete the API documentation.
 
 ## Action Items
-*   **Backend:** Fully resolve the PUT /api/users/update 500 error, refine the robust profile save logic and avatar database persistence, and strictly enforce the server-side rule of a single active booking per user.
-*   **Frontend:** Finalize the UI styling for the myRide and active-ride pages, add inline style fallbacks to critical layouts for H5 robustness, and fix the blank page rendering issues caused by missing component dependencies.
-*   **Test:** Execute comprehensive end-to-end (E2E) system testing, focusing on the core "search-book-ride-end" workflow, verify page empty states and edge cases, and promptly report any discovered bugs to the developers.
-*   **Documentation:** Draft and finalize all core technical documentation for the project, including detailed API Documentation (covering user management and the booking system) and formal System Testing Documentation (detailing specific test cases and test results).
-*   **All Members:** Oversee the progress of the current sprint, coordinate integration efforts between frontend, backend, and testing, remove any development blockers for the team, and ensure the final delivered system meets project requirements and deadlines.
+*   Develop the active ride dashboard components (countdown, extend, end, and fault report functionalities) and fix initial booking problems.
+*   Implement the international phone signup, global city list on the index page, and ensure login-state-aware navigation on the home screen.
+*   Rebuild the profile page with real data, add detailed data display, and draft the comprehensive API documentation for all user management and booking endpoints.
+*   Implement real search on the map, polish the ride entry interface, ensure full city name display, and add hover interactions while preventing blank pages during data sync.
+*   Provide China scooter mock data for the database, coordinate backend integration, and oversee sprint progress.
