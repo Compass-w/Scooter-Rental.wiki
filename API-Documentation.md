@@ -117,21 +117,21 @@ JSON
 }
 ```
 
-# 3. User Profile Module (New)
+```
+# 3. User Profile & Wallet Module
 
-**Base URL:** `/users` (Full: `/api/users`)
+**Base URLs:** - User Profile: `/users` (Full: `/api/users`)
+- Bank Cards: `/cards` (Full: `/api/cards`)
 
 ## 3.1 Get User Profile
 
-- **URL:** `/{id}` (e.g., `/api/users/101`)
+- **URL:** `/users/{id}` (e.g., `/api/users/101`)
 - **Method:** `GET`
 - **Permission:** User (Self), Admin
 - **Description:** Retrieve user details (excluding password).
 - **Response (200 OK):**
 
-JSON
-
-```
+```json
 {
   "code": 200,
   "message": "Success",
@@ -150,26 +150,31 @@ JSON
 
 ## 3.2 Update User Profile
 
-- **URL:** `/update` (Full: `/api/users/update`)
+- **URL:** `/users/update` (Full: `/api/users/update`)
 - **Method:** `PUT`
 - **Permission:** User (Self), Admin
 - **Description:** Update the authenticated user's editable profile fields. Note that the `userId` is now required in the request body, and `avatarUrl` is supported.
 
 **Request Body:**
 
-```json
+JSON
+
+```
 {
   "userId": 101,
   "username": "student1_new",
   "email": "new@leeds.ac.uk",
   "phone": "07999000111",
   "city": "Leeds",
-  "avatarUrl": "[https://example.com/avatar.jpg](https://example.com/avatar.jpg)"
+  "avatarUrl": "https://example.com/avatar.jpg"
 }
+```
 
 **Response (200 OK):**
 
-```json
+JSON
+
+```
 {
   "code": 200,
   "message": "Success",
@@ -179,7 +184,7 @@ JSON
     "email": "new@leeds.ac.uk",
     "phone": "07999000111",
     "city": "Leeds",
-    "avatarUrl": "[https://example.com/avatar.jpg](https://example.com/avatar.jpg)",
+    "avatarUrl": "https://example.com/avatar.jpg",
     "role": "customer",
     "createdAt": "2026-02-06T10:00:00"
   }
@@ -190,14 +195,16 @@ JSON
 
 ## 3.3 Get Ride Statistics
 
-- **URL:** `/{id}/stats` (e.g., `/api/users/101/stats?period=Month`)
+- **URL:** `/users/{id}/stats` (e.g., `/api/users/101/stats?period=Month`)
 - **Method:** `GET`
 - **Permission:** User (Self), Admin
 - **Description:** Returns aggregate ride statistics and a breakdown for the selected time period. Used to populate the profile header stats strip and period toggle.
 
 **Response (200 OK):**
 
-```json
+JSON
+
+```
 {
   "code": 200,
   "message": "Success",
@@ -216,40 +223,100 @@ JSON
 
 ------
 
+## 3.4 Get User Cards
 
-
-## 3.6 Set Default Payment Card
-
-- **URL:** `/{id}/wallet/cards/{cardId}/default` (e.g., `/api/users/101/wallet/cards/c2/default`)
-- **Method:** `PATCH`
-- **Permission:** User (Self)
-- **Description:** Set a saved card as the default payment method. Automatically unsets the previous default.
+- **URL:** `/cards/user/{userId}` (Full: `/api/cards/user/101`)
+- **Method:** `GET`
+- **Permission:** User (Self), Admin
+- **Description:** Retrieve all bank cards associated with a user ID. All card numbers returned are already masked (e.g., **** 1234) for security.
 
 **Response (200 OK):**
 
-```json
+JSON
+
+```
 {
   "code": 200,
-  "message": "Default card updated",
-  "data": null
+  "message": "Success",
+  "data": [
+    {
+      "cardId": 1,
+      "userId": 101,
+      "cardNumberMasked": "**** 4242",
+      "brand": "Visa"
+    }
+  ]
 }
 ```
 
 ------
 
+## 3.5 Add Bank Card
+
+- **URL:** `/cards/add` (Full: `/api/cards/add`)
+- **Method:** `POST`
+- **Permission:** User (Self)
+- **Description:** Bind a new card. The backend will automatically mask the card number to preserve only the last 4 digits before saving to the database.
+
+**Request Body:**
+
+JSON
+
+```
+{
+  "userId": 101,
+  "cardNumberMasked": "4111 1111 1111 1111",
+  "brand": "Visa"
+}
+```
+
+**Response (200 OK):**
+
+JSON
+
+```
+{
+  "code": 200,
+  "message": "Success",
+  "data": "Bank card bound successfully"
+}
+```
 
 ------
 
-## 3.8 Get Recent Trips
+## 3.6 Remove Bank Card
 
-- **URL:** `/{id}/trips` (e.g., `/api/users/101/trips?limit=3`)
+- **URL:** `/cards/{cardId}` (e.g., `/api/cards/1`)
+- **Method:** `DELETE`
+- **Permission:** User (Self)
+- **Description:** Remove a saved bank card by its ID.
+
+**Response (200 OK):**
+
+JSON
+
+```
+{
+  "code": 200,
+  "message": "Success",
+  "data": "Bank card removed successfully"
+}
+```
+
+------
+
+## 3.7 Get Recent Trips
+
+- **URL:** `/users/{id}/trips` (e.g., `/api/users/101/trips?limit=3`)
 - **Method:** `GET`
 - **Permission:** User (Self), Admin
 - **Description:** Returns the user's most recent completed scooter trips.
 
 **Response (200 OK):**
 
-```json
+JSON
+
+```
 {
   "code": 200,
   "message": "Success",
@@ -271,19 +338,20 @@ JSON
 }
 ```
 
-
 ------
 
-## 3.11 Get User Settings
+## 3.8 Get User Settings
 
-- **URL:** `/{id}/settings` (e.g., `/api/users/101/settings`)
+- **URL:** `/users/{id}/settings` (e.g., `/api/users/101/settings`)
 - **Method:** `GET`
 - **Permission:** User (Self)
 - **Description:** Returns the user's notification and privacy toggle preferences.
 
 **Response (200 OK):**
 
-```json
+JSON
+
+```
 {
   "code": 200,
   "message": "Success",
@@ -299,14 +367,18 @@ JSON
 
 ------
 
-## 3.12 Update User Settings
+## 3.9 Update User Settings
 
-- **URL:** `/{id}/settings` (e.g., `/api/users/101/settings`)
+- **URL:** `/users/{id}/settings` (e.g., `/api/users/101/settings`)
 - **Method:** `PATCH`
 - **Permission:** User (Self)
 - **Description:** Update one or more setting toggles. Only the fields provided will be changed.
 
-```json
+**Request Body:**
+
+JSON
+
+```
 {
   "notifications": false,
   "autoTopUp": true
@@ -315,14 +387,15 @@ JSON
 
 **Response (200 OK):**
 
-```json
+JSON
+
+```
 {
   "code": 200,
   "message": "Settings updated",
   "data": null
 }
 ```
-
 ------
 
 # 4. Scooter Management Module
