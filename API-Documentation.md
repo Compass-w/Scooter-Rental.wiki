@@ -150,34 +150,36 @@ JSON
 
 ## 3.2 Update User Profile
 
-- **URL:** `/{id}` (e.g., `/api/users/101`)
+- **URL:** `/update` (Full: `/api/users/update`)
 - **Method:** `PUT`
 - **Permission:** User (Self), Admin
-- **Description:** Update the authenticated user's editable profile fields.
+- **Description:** Update the authenticated user's editable profile fields. Note that the `userId` is now required in the request body, and `avatarUrl` is supported.
 
 **Request Body:**
 
 ```json
 {
+  "userId": 101,
   "username": "student1_new",
   "email": "new@leeds.ac.uk",
   "phone": "07999000111",
-  "city": "Leeds"
+  "city": "Leeds",
+  "avatarUrl": "[https://example.com/avatar.jpg](https://example.com/avatar.jpg)"
 }
-```
 
 **Response (200 OK):**
 
 ```json
 {
   "code": 200,
-  "message": "Profile updated",
+  "message": "Success",
   "data": {
     "userId": 101,
     "username": "student1_new",
     "email": "new@leeds.ac.uk",
     "phone": "07999000111",
     "city": "Leeds",
+    "avatarUrl": "[https://example.com/avatar.jpg](https://example.com/avatar.jpg)",
     "role": "customer",
     "createdAt": "2026-02-06T10:00:00"
   }
@@ -214,74 +216,7 @@ JSON
 
 ------
 
-## 3.4 Get Wallet
 
-- **URL:** `/{id}/wallet` (e.g., `/api/users/101/wallet`)
-- **Method:** `GET`
-- **Permission:** User (Self), Admin
-- **Description:** Returns the user's wallet balance, auto top-up preference, and list of saved payment cards.
-
-**Response (200 OK):**
-
-```json
-{
-  "code": 200,
-  "message": "Success",
-  "data": {
-    "balance": "12.50",
-    "autoTopUp": true,
-    "paymentMethods": [
-      {
-        "cardId": "c1",
-        "brand": "Visa",
-        "last4": "4242",
-        "expires": "08/27",
-        "isDefault": true
-      },
-      {
-        "cardId": "c2",
-        "brand": "Mastercard",
-        "last4": "1234",
-        "expires": "03/26",
-        "isDefault": false
-      }
-    ]
-  }
-}
-```
-
-------
-
-## 3.5 Add Payment Card
-
-- **URL:** `/{id}/wallet/cards` (e.g., `/api/users/101/wallet/cards`)
-- **Method:** `POST`
-- **Permission:** User (Self)
-- **Description:** Add a new payment card to the user's wallet.
-
-```json
-{
-  "number": "4111111111111111",
-  "expires": "12/28",
-  "cvv": "123"
-}
-```
-
-**Response (201 Created):**
-
-```json
-{
-  "code": 201,
-  "message": "Card added",
-  "data": {
-    "cardId": "c3",
-    "brand": "Visa",
-    "last4": "1111",
-    "expires": "12/28",
-    "isDefault": false
-  }
-}
-```
 
 ## 3.6 Set Default Payment Card
 
@@ -302,22 +237,6 @@ JSON
 
 ------
 
-## 3.7 Remove Payment Card
-
-- **URL:** `/{id}/wallet/cards/{cardId}` (e.g., `/api/users/101/wallet/cards/c2`)
-- **Method:** `DELETE`
-- **Permission:** User (Self)
-- **Description:** Remove a saved payment card. The default card cannot be deleted unless another card is set as default first.
-
-**Response (200 OK):**
-
-```json
-{
-  "code": 200,
-  "message": "Card removed",
-  "data": null
-}
-```
 
 ------
 
@@ -352,54 +271,6 @@ JSON
 }
 ```
 
-------
-
-## 3.9 Get Bookings
-
-- **URL:** `/{id}/bookings` (e.g., `/api/users/101/bookings?status=upcoming`)
-- **Method:** `GET`
-- **Permission:** User (Self), Admin
-- **Description:** Returns the user's bookings filtered by status.
-
-**Response (200 OK) — upcoming:**
-
-```json
-{
-  "code": 200,
-  "message": "Success",
-  "data": {
-    "items": [
-      {
-        "bookingId": 101,
-        "from": "Victoria",
-        "to": "Hyde Park Corner",
-        "date": "2026-03-12T09:30:00",
-        "cost": "3.20",
-        "status": "upcoming"
-      }
-    ]
-  }
-}
-```
-
-------
-
-## 3.10 Cancel Booking
-
-- **URL:** `/{id}/bookings/{bookingId}/cancel` (e.g., `/api/users/101/bookings/101/cancel`)
-- **Method:** `POST`
-- **Permission:** User (Self)
-- **Description:** Cancel an upcoming booking. A £1.00 cancellation fee applies if cancelled less than 1 hour before the scheduled time.
-
-**Response (200 OK):**
-
-```json
-{
-  "code": 200,
-  "message": "Booking cancelled",
-  "data": null
-}
-```
 
 ------
 
@@ -512,23 +383,31 @@ JSON
 }
 ```
 
-## 4.3 [Admin] Manage Scooter (Add/Update)
+## 4.3 [Admin] Add Scooter
 
-- **URL:** `/admin` (Full: `/api/admin/scooters`)
-- **Method:** `POST` (Create) / `PUT` (Update)
+- **URL:** `/add` (Full: `/api/scooters/add`)
+- **Method:** `POST`
 - **Permission:** **Admin Only**
-- **Description:** Add a new scooter or update scooter status.
+- **Description:** Add a new scooter to the system. 
 - **Request Body:**
+
+```json
+{
+  "model": "Ninebot Max",
+  "latitude": 53.801277,
+  "longitude": -1.548567,
+  "status": "AVAILABLE"
+}
+```
+- **Response (Special Format):**
+  - *Note: This specific endpoint returns a raw map with `msg` instead of `message` and does not include the `data` wrapper.*
 
 JSON
 
 ```
 {
-  "id": 1, // Omit this field for creating new scooter
-  "model": "Ninebot Max",
-  "latitude": 53.801277,
-  "longitude": -1.548567,
-  "status": "MAINTENANCE" // AVAILABLE, IN_USE, MAINTENANCE
+  "code": 200,
+  "msg": "Success"
 }
 ```
 
@@ -574,18 +453,48 @@ JSON
 
 ## 5.2 End Ride & Payment
 
-- **URL:** `/{bookingId}/end`
+- **URL:** `/{bookingId}/end` (Standard) OR `/end` (Legacy compatibility)
 - **Method:** `POST`
 - **Permission:** User
-- **Description:** End the ride, system automatically calculates cost and completes payment (simulated).
+- **Description:** End the rental and process payment. The legacy route accepts the `bookingId` inside the request body.
+- **Request Body (Legacy Route Only):**
+
+```json
+{
+  "bookingId": 5001
+}
+```
+
+- **Response:**
+
+JSON
+
+```
+{
+  "code": 200,
+  "message": "Success",
+  "data": {
+    "bookingId": 5001,
+    "endTime": "2023-10-27T10:45:00",
+    "durationMinutes": 45,
+    "totalCost": 8.75,
+    "status": "COMPLETED"
+  }
+}
+```
+## 5.3 Extend Ride (New)
+
+- **URL:** `/{bookingId}/extend`
+- **Method:** `POST`
+- **Permission:** User
+- **Description:** Add extra time to an active booking.
 - **Request Body:**
 
 JSON
 
 ```
 {
-  "endLatitude": 53.805000,
-  "endLongitude": -1.550000
+  "extraMinutes": 30
 }
 ```
 
@@ -596,22 +505,50 @@ JSON
 ```
 {
   "code": 200,
+  "message": "Success",
   "data": {
     "bookingId": 5001,
-    "endTime": "2023-10-27T10:45:00",
-    "durationMinutes": 45,
-    "totalCost": 8.75, // Includes discount logic
-    "status": "COMPLETED"
+    "newDuration": 90,
+    "status": "IN_USE"
   }
 }
 ```
 
-## 5.3 Get My Booking History
+## 5.4 Cancel Booking
 
-- **URL:** `/my`
-- **Method:** `GET`
+- **URL:** `/cancel` (Full: `/api/bookings/cancel`)
+- **Method:** `POST`
 - **Permission:** User
-- **Description:** View personal booking history in user profile.
+- **Description:** Cancel a ride that hasn't started. Requires both `bookingId` and `userId` in the body.
+- **Request Body:**
+
+JSON
+
+```
+{
+  "bookingId": 5001,
+  "userId": 101
+}
+```
+
+- **Response (200 OK):**
+
+JSON
+
+```
+{
+  "code": 200,
+  "message": "Success",
+  "data": "Booking cancelled successfully"
+}
+```
+
+## 5.5 Get Booking History
+
+- **URL:** `/user/{userId}` (Full: `/api/bookings/user/101`)
+- **Method:** `GET`
+- **Permission:** User (Self), Admin
+- **Description:** View personal booking history. Replaces the old `/my` and `/users/{id}/bookings` routes.
 - **Response:**
 
 JSON
@@ -619,10 +556,11 @@ JSON
 ```
 {
   "code": 200,
+  "message": "Success",
   "data": [
     {
       "bookingId": 4099,
-      "scooterModel": "Xiaomi Pro 2",
+      "scooterId": 1,
       "startTime": "2023-10-20T14:00:00",
       "totalCost": 5.00,
       "status": "COMPLETED"
@@ -630,7 +568,6 @@ JSON
   ]
 }
 ```
-
 ------
 
 # 6. Issue Reporting Module
