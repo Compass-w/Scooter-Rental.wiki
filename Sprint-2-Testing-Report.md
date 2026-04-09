@@ -46,6 +46,6 @@ Expected Result: The fault report should be submitted successfully, and the user
 Actual Result: The page does not redirect or show a success message. The system either shows a request failed after clicking the button.
 
 Evidence:
-<img width="3388" height="1804" alt="141827902457dcf70be538d286ad99b0" src="https://github.com/user-attachments/assets/a3347637-d3ef-4efa-a91f-46c22a0306a3" />
+<img width="1000" alt="141827902457dcf70be538d286ad99b0" src="https://github.com/user-attachments/assets/a3347637-d3ef-4efa-a91f-46c22a0306a3" />
 
 TC-003 (Re-test) | Fault Reporting | ✅ PASS | BUG-003 | Bug Fixed. Users can now submit issue reports successfully; confirmation message displays as expected.
