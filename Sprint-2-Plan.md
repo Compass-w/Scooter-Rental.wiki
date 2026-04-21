@@ -1,5 +1,3 @@
-# Sprint 2 Plan: Core Booking Flow & Personal Profile
-
 **Duration:** 2026-03-31 to 2026-04-13
 **Sprint Goal:** The focus of this sprint is to implement the core scooter booking functionality, develop the scooter rental details page, and refine the personal profile page.
 
