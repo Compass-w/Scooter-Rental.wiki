@@ -27,8 +27,13 @@ Focus: Expanding features (Booking logic), Database integration, and incorporati
 *Record:* 
 * [[Spring2--Meeting 1]]
 * [[Spring2--Meeting 2]]
+
 ## 🛠️ Sprint 3: Refinement & Testing
 Focus: Finalizing "Nice-to-have" features, UI polishing, System Testing, and Deployment preparation.
+
+*Record:* 
+* [[Spring3--Meeting 1]]
+* [[Spring3--Meeting 2]]
 
 ## 🏁 Final Phase: Delivery & Reflection
 Focus: Final presentation preparation and team retrospective.
