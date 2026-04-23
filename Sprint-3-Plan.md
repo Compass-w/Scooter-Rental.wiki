@@ -56,6 +56,3 @@
 4. **Testing:** Edge cases (e.g., trying to return outside a zone, timeout penalties, low battery warnings) pass integration testing.
 
 ---
-
-*Exported from [Voyager](https://github.com/Nagi-ovo/gemini-voyager)*  
-*Generated on April 21, 2026 at 10:16 AM*
