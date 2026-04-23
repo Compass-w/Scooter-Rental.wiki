@@ -1,4 +1,4 @@
-## Sprint 3 - Planning Meeting 1
+# Sprint 3 - Planning Meeting 1
 
 **Date:** 2026-04-14
 
@@ -16,29 +16,19 @@
 
 [√] Siyuan Bai
 
-#### **Agenda**
-
-------
+## **Agenda**
 
 Kick off Sprint 3, address critical mid-term review feedback regarding UI language consistency and asset realism, and plan the foundational architecture for the core sharing-scooter logic (QR access and telemetry).
 
-#### **Decisions**
-
-------
+## **Decisions**
 
 The team unanimously agreed that resolving mid-term feedback is the highest priority; no new features will be marked as complete until the UI is 100% unified in English and all cartoon/placeholder images are replaced with realistic scooter photos. The team also decided on the technical approach for the sharing business model, confirming that real-time GPS and battery depletion will be handled via simulated backend endpoints.
 
-#### **Goals for Current Week:**
-
-------
+## **Goals for Current Week:**
 
 Eliminate all Chinese/English mixing in the application, update all visual assets to ensure realism (including clickable enlargement features), and establish the initial QR-to-ride workflow.
 
-#### **Action Items**
-
-------
-
-
+## **Action Items**
 
 - **Backend (Ziyu Li):** Develop backend endpoints to simulate real-time GPS coordinates and battery depletion during an active ride. Begin drafting the backend logic to receive QR scan data to trigger the unlock status and start the billing timer.
 - **Frontend (Zhonghan Ouyang):** Conduct a comprehensive sweep to unify the UI to 100% English. Replace all placeholder/cartoon images with real scooter photos and implement the feature allowing users to click and enlarge images (and ideally view 3D/performance specs). Build the app's QR scanning interface.
