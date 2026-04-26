@@ -18,6 +18,8 @@ API Documentation & Frontend Integration Guide
 
 JSON
 
+JSON
+
 ```
 {
   "code": 200, // 200: Success, 400: Client Error, 401: Unauthorized, 404: Not Found
@@ -41,6 +43,8 @@ JSON
 
 JSON
 
+JSON
+
 ```
 {
   "username": "student1",
@@ -51,6 +55,8 @@ JSON
 ```
 
 - **Response (200 OK):**
+
+JSON
 
 JSON
 
@@ -65,6 +71,8 @@ JSON
 ```
 
 - **Response (400 Bad Request):**
+
+JSON
 
 JSON
 
@@ -85,6 +93,8 @@ JSON
 
 JSON
 
+JSON
+
 ```
 {
   "username": "student1",
@@ -93,6 +103,8 @@ JSON
 ```
 
 - **Response (200 OK):**
+
+JSON
 
 JSON
 
@@ -119,6 +131,8 @@ JSON
 
 JSON
 
+JSON
+
 ```
 {
   "email": "student1@leeds.ac.uk"
@@ -126,6 +140,8 @@ JSON
 ```
 
 - **Response (200 OK):**
+
+JSON
 
 JSON
 
@@ -149,6 +165,8 @@ JSON
 
 JSON
 
+JSON
+
 ```
 {
   "code": 200,
@@ -169,6 +187,8 @@ JSON
 
 JSON
 
+JSON
+
 ```
 {
   "token": "abc-123-xyz",
@@ -177,6 +197,8 @@ JSON
 ```
 
 - **Response (200 OK):**
+
+JSON
 
 JSON
 
@@ -200,9 +222,10 @@ JSON
 
 - **URL:** `/{id}` (e.g., `/api/users/101`)
 - **Method:** `GET`
-- **Permission:** User (Self), Admin
 - **Description:** Retrieve user details and automatically trigger/check achievement medals. (Password hash is masked).
 - **Response (200 OK):**
+
+JSON
 
 JSON
 
@@ -226,9 +249,10 @@ JSON
 
 - **URL:** `/update` (Full: `/api/users/update`)
 - **Method:** `PUT`
-- **Permission:** User (Self), Admin
 - **Description:** Update the authenticated user's editable profile fields. Email conflicts will return a 400 error.
 - **Request Body:**
+
+JSON
 
 JSON
 
@@ -247,6 +271,8 @@ JSON
 
 JSON
 
+JSON
+
 ```
 {
   "code": 200,
@@ -254,8 +280,11 @@ JSON
   "data": {
     "userId": 101,
     "username": "student1_new",
-    "email": "new@leeds.ac.uk"
-    // ... all updated fields
+    "email": "new@leeds.ac.uk",
+    "phone": "07999000111",
+    "city": "Leeds",
+    "avatarUrl": "https://example.com/avatar.jpg",
+    "role": "customer"
   }
 }
 ```
@@ -264,9 +293,10 @@ JSON
 
 - **URL:** `/{id}/stats` (e.g., `/api/users/101/stats`)
 - **Method:** `GET`
-- **Permission:** User (Self)
 - **Description:** Returns an array of riding statistics (e.g., weekly riding minutes) for chart display.
 - **Response (200 OK):**
+
+JSON
 
 JSON
 
@@ -288,9 +318,10 @@ JSON
 
 - **URL:** `/user/{userId}` (Full: `/api/cards/user/101`)
 - **Method:** `GET`
-- **Permission:** User (Self), Admin
 - **Description:** Retrieve all bank cards associated with a user ID. All card numbers returned are securely masked.
 - **Response (200 OK):**
+
+JSON
 
 JSON
 
@@ -313,9 +344,10 @@ JSON
 
 - **URL:** `/add` (Full: `/api/cards/add`)
 - **Method:** `POST`
-- **Permission:** User (Self)
 - **Description:** Bind a new card. Backend automatically masks the card number to preserve only the last 4 digits.
 - **Request Body:**
+
+JSON
 
 JSON
 
@@ -331,6 +363,8 @@ JSON
 
 JSON
 
+JSON
+
 ```
 {
   "code": 200,
@@ -343,9 +377,10 @@ JSON
 
 - **URL:** `/{cardId}` (e.g., `/api/cards/1`)
 - **Method:** `DELETE`
-- **Permission:** User (Self)
 - **Description:** Remove a saved bank card by its ID.
 - **Response (200 OK):**
+
+JSON
 
 JSON
 
@@ -361,9 +396,10 @@ JSON
 
 - **URL:** `/{id}/settings` (e.g., `/api/users/101/settings`)
 - **Method:** `GET`
-- **Permission:** User (Self)
 - **Description:** Returns the user's notification and privacy toggle preferences.
 - **Response (200 OK):**
+
+JSON
 
 JSON
 
@@ -391,9 +427,10 @@ JSON
 
 - **URL:** `/`
 - **Method:** `GET`
-- **Permission:** Admin
 - **Description:** Returns a list of all scooters from the database regardless of status.
 - **Response (200 OK):**
+
+JSON
 
 JSON
 
@@ -403,18 +440,24 @@ JSON
   "msg": "Success",
   "data": [
     {
-      "scooterId": 1,
+      "id": 1,
       "model": "Xiaomi Pro 2",
       "latitude": 53.801277,
       "longitude": -1.548567,
-      "status": "AVAILABLE"
+      "batteryLevel": 85,
+      "status": "AVAILABLE",
+      "basePrice": 1.00,
+      "pricePerMin": 0.20
     },
     {
-      "scooterId": 2,
+      "id": 2,
       "model": "Ninebot Max",
       "latitude": 53.801200,
       "longitude": -1.548500,
-      "status": "MAINTENANCE"
+      "batteryLevel": 15,
+      "status": "LOW_BATTERY",
+      "basePrice": 1.50,
+      "pricePerMin": 0.25
     }
   ]
 }
@@ -424,9 +467,10 @@ JSON
 
 - **URL:** `/available`
 - **Method:** `GET`
-- **Permission:** User, Admin
 - **Description:** Get all scooters with `AVAILABLE` status for display on the map.
 - **Response (200 OK):**
+
+JSON
 
 JSON
 
@@ -436,12 +480,14 @@ JSON
   "msg": "Success",
   "data": [
     {
-      "scooterId": 1,
+      "id": 1,
       "model": "Xiaomi Pro 2",
       "latitude": 53.801277,
       "longitude": -1.548567,
+      "batteryLevel": 85,
       "status": "AVAILABLE",
-      "batteryLevel": 85
+      "basePrice": 1.00,
+      "pricePerMin": 0.20
     }
   ]
 }
@@ -451,9 +497,10 @@ JSON
 
 - **URL:** `/add`
 - **Method:** `POST`
-- **Permission:** Admin
-- **Description:** Add a new scooter to the system. Returns a customized simple payload map.
+- **Description:** Add a new scooter to the system. Returns a customized simple payload map without data wrapping.
 - **Request Body:**
+
+JSON
 
 JSON
 
@@ -462,11 +509,16 @@ JSON
   "model": "Ninebot Max",
   "latitude": 53.801277,
   "longitude": -1.548567,
-  "status": "AVAILABLE"
+  "batteryLevel": 100,
+  "status": "AVAILABLE",
+  "basePrice": 1.00,
+  "pricePerMin": 0.20
 }
 ```
 
-- **Response (Special Format):**
+- **Response (Special Format 200 OK):**
+
+JSON
 
 JSON
 
@@ -487,9 +539,10 @@ JSON
 
 - **URL:** `/user/{userId}`
 - **Method:** `GET`
-- **Permission:** User (Self), Admin
 - **Description:** List all past bookings for a user.
 - **Response (200 OK):**
+
+JSON
 
 JSON
 
@@ -500,6 +553,7 @@ JSON
   "data": [
     {
       "bookingId": 4099,
+      "userId": 101,
       "scooterId": 1,
       "startTime": "2026-04-20T14:00:00",
       "endTime": "2026-04-20T14:30:00",
@@ -510,13 +564,46 @@ JSON
 }
 ```
 
-## 5.2 Start Ride
+## 5.2 Cancel Booking
+
+- **URL:** `/cancel`
+- **Method:** `POST`
+- **Description:** Cancel a ride that hasn't started.
+- **Request Body:**
+
+JSON
+
+JSON
+
+```
+{
+  "bookingId": 5001,
+  "userId": 101
+}
+```
+
+- **Response (200 OK):**
+
+JSON
+
+JSON
+
+```
+{
+  "code": 200,
+  "msg": "Success",
+  "data": "Booking cancelled successfully"
+}
+```
+
+## 5.3 Start Ride
 
 - **URL:** `/start`
 - **Method:** `POST`
-- **Permission:** User
-- **Description:** User scans QR code to start rental.
+- **Description:** User scans QR code to start rental. Includes new telemetry and policy acceptance fields.
 - **Request Body:**
+
+JSON
 
 JSON
 
@@ -524,11 +611,17 @@ JSON
 {
   "userId": 101,
   "scooterId": 1,
-  "planType": "PAY_AS_YOU_GO"
+  "planType": "PAY_AS_YOU_GO",
+  "scanToken": "qr-abc-123",
+  "startBatteryLevel": 85,
+  "liabilityAccepted": true,
+  "electricityFeeEstimate": 2.50
 }
 ```
 
 - **Response (200 OK):**
+
+JSON
 
 JSON
 
@@ -543,12 +636,11 @@ JSON
 }
 ```
 
-## 5.3 End Ride & Payment
+## 5.4 End Ride & Payment
 
 - **URL:** `/{bookingId}/end` (Standard) OR `/end` (Legacy compatibility)
 - **Method:** `POST`
-- **Permission:** User
-- **Description:** End the rental and process payment. Legacy route accepts `bookingId` inside the request body.
+- **Description:** End the rental and process payment.
 - **Request Body (For Legacy `/end` Route Only):**
 
 JSON
@@ -569,21 +661,32 @@ JSON
   "msg": "Success",
   "data": {
     "bookingId": 5001,
-    "endTime": "2026-04-22T10:45:00",
+    "scooterId": 1,
     "durationMinutes": 45,
-    "totalCost": 8.75,
-    "status": "COMPLETED"
+    "baseCost": 1.00,
+    "overtimeChargeTotal": 0.00,
+    "damageChargeTotal": 0.00,
+    "electricityChargeTotal": 1.50,
+    "totalCost": 11.50,
+    "startBatteryLevel": 85,
+    "returnBatteryLevel": 72,
+    "startTime": "2026-04-22T10:00:00",
+    "endTime": "2026-04-22T10:45:00",
+    "bookingStatus": "COMPLETED",
+    "paymentStatus": "PAID",
+    "scooterStatus": "AVAILABLE"
   }
 }
 ```
 
-## 5.4 Extend Ride
+## 5.5 Extend Ride
 
 - **URL:** `/{bookingId}/extend`
 - **Method:** `POST`
-- **Permission:** User
 - **Description:** Add extra time to an active booking.
 - **Request Body:**
+
+JSON
 
 JSON
 
@@ -594,6 +697,8 @@ JSON
 ```
 
 - **Response (200 OK):**
+
+JSON
 
 JSON
 
@@ -609,20 +714,22 @@ JSON
 }
 ```
 
-## 5.5 Cancel Booking
+## 5.6 Record Telemetry
 
-- **URL:** `/cancel`
+- **URL:** `/{bookingId}/telemetry`
 - **Method:** `POST`
-- **Permission:** User
-- **Description:** Cancel a ride that hasn't started.
+- **Description:** Receive ride heartbeat, battery, and location updates from the unlocked scooter session.
 - **Request Body:**
+
+JSON
 
 JSON
 
 ```
 {
-  "bookingId": 5001,
-  "userId": 101
+  "currentBatteryLevel": 78,
+  "latitude": 53.802000,
+  "longitude": -1.548000
 }
 ```
 
@@ -630,11 +737,16 @@ JSON
 
 JSON
 
+JSON
+
 ```
 {
   "code": 200,
   "msg": "Success",
-  "data": "Booking cancelled successfully"
+  "data": {
+    "telemetryLogged": true,
+    "timestamp": "2026-04-22T10:15:00"
+  }
 }
 ```
 
@@ -646,9 +758,10 @@ JSON
 
 - **URL:** `/api/issues`
 - **Method:** `POST`
-- **Permission:** User
 - **Description:** Submit a scooter fault report.
 - **Request Body:**
+
+JSON
 
 JSON
 
@@ -665,12 +778,18 @@ JSON
 
 JSON
 
+JSON
+
 ```
 {
   "code": 200,
   "msg": "Success",
   "data": {
     "issueId": 201,
+    "userId": 101,
+    "scooterId": 1,
+    "description": "Brake is loose",
+    "category": "MECHANICAL",
     "status": "PENDING"
   }
 }
@@ -680,9 +799,10 @@ JSON
 
 - **URL:** `/api/admin/issues`
 - **Method:** `GET`
-- **Permission:** Admin Only
 - **Description:** List all issue reports for the admin dashboard.
 - **Response (200 OK):**
+
+JSON
 
 JSON
 
@@ -693,8 +813,10 @@ JSON
   "data": [
     {
       "issueId": 201,
+      "userId": 101,
       "scooterId": 1,
       "description": "Brake is loose",
+      "category": "MECHANICAL",
       "status": "PENDING",
       "priority": "HIGH"
     }
@@ -716,6 +838,8 @@ JSON
 - **Method:** `GET`
 - **Description:** Returns an aggregated snapshot of fleet status, bookings, and revenue for admin charts.
 - **Response (200 OK):**
+
+JSON
 
 JSON
 
@@ -742,11 +866,17 @@ JSON
 
 JSON
 
+JSON
+
 ```
 {
   "model": "Ninebot Max",
   "batteryLevel": 100,
-  "status": "AVAILABLE"
+  "status": "AVAILABLE",
+  "latitude": 53.801277,
+  "longitude": -1.548567,
+  "basePrice": 1.00,
+  "pricePerMin": 0.20
 }
 ```
 
@@ -754,11 +884,22 @@ JSON
 
 JSON
 
+JSON
+
 ```
 {
   "code": 200,
   "msg": "Success",
-  "data": { "scooterId": 2 }
+  "data": { 
+    "id": 2,
+    "model": "Ninebot Max",
+    "batteryLevel": 100,
+    "status": "AVAILABLE",
+    "latitude": 53.801277,
+    "longitude": -1.548567,
+    "basePrice": 1.00,
+    "pricePerMin": 0.20
+  }
 }
 ```
 
@@ -766,8 +907,42 @@ JSON
 
 - **URL:** `/scooters/{scooterId}`
 - **Method:** `PUT`
-- **Request Body:** (Same as Add Scooter, updates fields)
-- **Response:** Updated Scooter Object inside `data`.
+- **Request Body:** JSON
+
+JSON
+
+```
+{
+  "model": "Ninebot Max Pro",
+  "batteryLevel": 95,
+  "status": "AVAILABLE",
+  "latitude": 53.801500,
+  "longitude": -1.548000,
+  "basePrice": 1.50,
+  "pricePerMin": 0.25
+}
+```
+
+- **Response (200 OK):** JSON
+
+JSON
+
+```
+{
+  "code": 200,
+  "msg": "Success",
+  "data": {
+    "id": 2,
+    "model": "Ninebot Max Pro",
+    "batteryLevel": 95,
+    "status": "AVAILABLE",
+    "latitude": 53.801500,
+    "longitude": -1.548000,
+    "basePrice": 1.50,
+    "pricePerMin": 0.25
+  }
+}
+```
 
 ### Override Scooter Status
 
@@ -777,25 +952,67 @@ JSON
 
 JSON
 
+JSON
+
 ```
 {
   "status": "MAINTENANCE"
 }
 ```
 
-- **Response:** Updated Scooter Object inside `data`.
+- **Response (200 OK):**
+
+JSON
+
+JSON
+
+```
+{
+  "code": 200,
+  "msg": "Success",
+  "data": {
+    "id": 2,
+    "model": "Ninebot Max Pro",
+    "batteryLevel": 95,
+    "status": "MAINTENANCE",
+    "latitude": 53.801500,
+    "longitude": -1.548000
+  }
+}
+```
 
 ### Get Maintenance Logs
 
 - **URL:** `/scooters/{scooterId}/maintenance-logs`
 - **Method:** `GET`
-- **Response (200 OK):** Array of MaintenanceLog objects inside `data`.
+- **Response (200 OK):** JSON
+
+JSON
+
+```
+{
+  "code": 200,
+  "msg": "Success",
+  "data": [
+    {
+      "logId": 1,
+      "scooterId": 2,
+      "action": "Replaced rear brake",
+      "cost": 25.50,
+      "mechanicId": 99,
+      "date": "2026-04-20T14:30:00"
+    }
+  ]
+}
+```
 
 ### Add Maintenance Log
 
 - **URL:** `/scooters/{scooterId}/maintenance-logs`
 - **Method:** `POST`
 - **Request Body:**
+
+JSON
 
 JSON
 
@@ -807,7 +1024,24 @@ JSON
 }
 ```
 
-- **Response (200 OK):** Inserted MaintenanceLog object inside `data`.
+- **Response (200 OK):** JSON
+
+JSON
+
+```
+{
+  "code": 200,
+  "msg": "Success",
+  "data": {
+    "logId": 2,
+    "scooterId": 2,
+    "action": "Replaced rear brake",
+    "cost": 25.50,
+    "mechanicId": 99,
+    "date": "2026-04-26T10:15:00"
+  }
+}
+```
 
 ## 7.3 Workflow & Support
 
@@ -818,6 +1052,8 @@ JSON
 
 JSON
 
+JSON
+
 ```
 {
   "status": "RESOLVED",
@@ -825,7 +1061,25 @@ JSON
 }
 ```
 
-- **Response (200 OK):** Updated IssueReport object inside `data`.
+- **Response (200 OK):** JSON
+
+JSON
+
+```
+{
+  "code": 200,
+  "msg": "Success",
+  "data": {
+    "issueId": 201,
+    "scooterId": 1,
+    "description": "Brake is loose",
+    "category": "MECHANICAL",
+    "status": "RESOLVED",
+    "priority": "HIGH",
+    "reportedAt": "2026-04-21T09:00:00"
+  }
+}
+```
 
 ## 7.4 Walk-In POS Bookings
 
@@ -833,13 +1087,35 @@ JSON
 
 - **URL:** `/pos/bookings`
 - **Method:** `GET`
-- **Response (200 OK):** Array of `StaffBooking` objects inside `data`.
+- **Response (200 OK):** JSON
+
+JSON
+
+```
+{
+  "code": 200,
+  "msg": "Success",
+  "data": [
+    {
+      "staffBookingId": 10,
+      "scooterId": 2,
+      "customerName": "John Doe",
+      "customerEmail": "john@example.com",
+      "planType": "1_DAY",
+      "status": "ACTIVE",
+      "createdAt": "2026-04-26T11:00:00"
+    }
+  ]
+}
+```
 
 ### Create Walk-In Booking
 
 - **URL:** `/pos/bookings`
 - **Method:** `POST`
 - **Request Body:**
+
+JSON
 
 JSON
 
@@ -856,11 +1132,21 @@ JSON
 
 JSON
 
+JSON
+
 ```
 {
   "code": 200,
   "msg": "Success",
-  "data": { "staffBookingId": 10 }
+  "data": { 
+    "staffBookingId": 10,
+    "scooterId": 2,
+    "customerName": "John Doe",
+    "customerEmail": "john@example.com",
+    "planType": "1_DAY",
+    "status": "ACTIVE",
+    "createdAt": "2026-04-26T11:30:00"
+  }
 }
 ```
 
@@ -872,9 +1158,11 @@ JSON
 
 JSON
 
+JSON
+
 ```
 {
-  "email": "john@example.com" // Optional if passed as query param ?email=xxx
+  "email": "john@example.com" 
 }
 ```
 
@@ -882,11 +1170,95 @@ JSON
 
 JSON
 
+JSON
+
 ```
 {
   "code": 200,
   "msg": "Success",
-  "data": "Email sent successfully"
+  "data": {
+    "staffBookingId": 10,
+    "customerEmail": "john@example.com"
+  }
+}
+```
+
+## 7.5 Operations Assignments (Ops)
+
+### Create Assignment
+
+- **URL:** `/ops/assignments`
+- **Method:** `POST`
+- **Description:** Create deployment or collection assignment.
+- **Request Body:**
+
+JSON
+
+JSON
+
+```
+{
+  "staffId": 99,
+  "scooterId": 2,
+  "taskType": "COLLECTION",
+  "targetLocation": "Leeds Station"
+}
+```
+
+- **Response (200 OK):**
+
+JSON
+
+JSON
+
+```
+{
+  "code": 200,
+  "msg": "Success",
+  "data": {
+    "assignmentId": 50,
+    "staffId": 99,
+    "scooterId": 2,
+    "taskType": "COLLECTION",
+    "status": "PENDING"
+  }
+}
+```
+
+### Update Assignment Status
+
+- **URL:** `/ops/assignments/{assignmentId}`
+- **Method:** `PATCH`
+- **Description:** Update operations assignment shift status.
+- **Request Body:**
+
+JSON
+
+JSON
+
+```
+{
+  "status": "COMPLETED"
+}
+```
+
+- **Response (200 OK):**
+
+JSON
+
+JSON
+
+```
+{
+  "code": 200,
+  "msg": "Success",
+  "data": {
+    "assignmentId": 50,
+    "staffId": 99,
+    "scooterId": 2,
+    "taskType": "COLLECTION",
+    "status": "COMPLETED"
+  }
 }
 ```
 
@@ -906,8 +1278,9 @@ JSON
 
 ## Common Scooter Status Values
 
-| **Status**      | **Description**                    |
-| --------------- | ---------------------------------- |
-| **AVAILABLE**   | Ready for rental                   |
-| **IN_USE**      | Currently rented by a user         |
-| **MAINTENANCE** | Temporarily offline / under repair |
+| **Status**      | **Description**                     |
+| --------------- | ----------------------------------- |
+| **AVAILABLE**   | Ready for rental                    |
+| **IN_USE**      | Currently rented by a user          |
+| **MAINTENANCE** | Temporarily offline / under repair  |
+| **LOW_BATTERY** | Battery below operational threshold |
