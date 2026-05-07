@@ -18,8 +18,6 @@ API Documentation & Frontend Integration Guide
 
 JSON
 
-JSON
-
 ```
 {
   "code": 200, // 200: Success, 400: Client Error, 401: Unauthorized, 404: Not Found
@@ -43,8 +41,6 @@ JSON
 
 JSON
 
-JSON
-
 ```
 {
   "username": "student1",
@@ -55,8 +51,6 @@ JSON
 ```
 
 - **Response (200 OK):**
-
-JSON
 
 JSON
 
@@ -71,8 +65,6 @@ JSON
 ```
 
 - **Response (400 Bad Request):**
-
-JSON
 
 JSON
 
@@ -93,8 +85,6 @@ JSON
 
 JSON
 
-JSON
-
 ```
 {
   "username": "student1",
@@ -103,8 +93,6 @@ JSON
 ```
 
 - **Response (200 OK):**
-
-JSON
 
 JSON
 
@@ -131,8 +119,6 @@ JSON
 
 JSON
 
-JSON
-
 ```
 {
   "email": "student1@leeds.ac.uk"
@@ -140,8 +126,6 @@ JSON
 ```
 
 - **Response (200 OK):**
-
-JSON
 
 JSON
 
@@ -165,8 +149,6 @@ JSON
 
 JSON
 
-JSON
-
 ```
 {
   "code": 200,
@@ -187,8 +169,6 @@ JSON
 
 JSON
 
-JSON
-
 ```
 {
   "token": "abc-123-xyz",
@@ -197,8 +177,6 @@ JSON
 ```
 
 - **Response (200 OK):**
-
-JSON
 
 JSON
 
@@ -227,8 +205,6 @@ JSON
 
 JSON
 
-JSON
-
 ```
 {
   "code": 200,
@@ -254,8 +230,6 @@ JSON
 
 JSON
 
-JSON
-
 ```
 {
   "userId": 101,
@@ -268,8 +242,6 @@ JSON
 ```
 
 - **Response (200 OK):**
-
-JSON
 
 JSON
 
@@ -298,8 +270,6 @@ JSON
 
 JSON
 
-JSON
-
 ```
 {
   "code": 200,
@@ -320,8 +290,6 @@ JSON
 - **Method:** `GET`
 - **Description:** Retrieve all bank cards associated with a user ID. All card numbers returned are securely masked.
 - **Response (200 OK):**
-
-JSON
 
 JSON
 
@@ -349,8 +317,6 @@ JSON
 
 JSON
 
-JSON
-
 ```
 {
   "userId": 101,
@@ -360,8 +326,6 @@ JSON
 ```
 
 - **Response (200 OK):**
-
-JSON
 
 JSON
 
@@ -382,8 +346,6 @@ JSON
 
 JSON
 
-JSON
-
 ```
 {
   "code": 200,
@@ -398,8 +360,6 @@ JSON
 - **Method:** `GET`
 - **Description:** Returns the user's notification and privacy toggle preferences.
 - **Response (200 OK):**
-
-JSON
 
 JSON
 
@@ -429,8 +389,6 @@ JSON
 - **Method:** `GET`
 - **Description:** Returns a list of all scooters from the database regardless of status.
 - **Response (200 OK):**
-
-JSON
 
 JSON
 
@@ -472,8 +430,6 @@ JSON
 
 JSON
 
-JSON
-
 ```
 {
   "code": 200,
@@ -502,8 +458,6 @@ JSON
 
 JSON
 
-JSON
-
 ```
 {
   "model": "Ninebot Max",
@@ -517,8 +471,6 @@ JSON
 ```
 
 - **Response (Special Format 200 OK):**
-
-JSON
 
 JSON
 
@@ -541,8 +493,6 @@ JSON
 - **Method:** `GET`
 - **Description:** List all past bookings for a user.
 - **Response (200 OK):**
-
-JSON
 
 JSON
 
@@ -573,8 +523,6 @@ JSON
 
 JSON
 
-JSON
-
 ```
 {
   "bookingId": 5001,
@@ -583,8 +531,6 @@ JSON
 ```
 
 - **Response (200 OK):**
-
-JSON
 
 JSON
 
@@ -600,10 +546,8 @@ JSON
 
 - **URL:** `/start`
 - **Method:** `POST`
-- **Description:** User scans QR code to start rental. Includes new telemetry and policy acceptance fields.
+- **Description:** User scans QR code to start rental. Includes new telemetry, multi-store, and policy acceptance fields.
 - **Request Body:**
-
-JSON
 
 JSON
 
@@ -613,15 +557,22 @@ JSON
   "scooterId": 1,
   "planType": "PAY_AS_YOU_GO",
   "scanToken": "qr-abc-123",
+  "marketCode": "UK-LDS",
+  "serviceMode": "STATION_BASED",
+  "bookingChannel": "APP",
+  "pickupStoreCode": "STORE-001",
+  "pickupStoreName": "Leeds Station Central",
+  "returnStoreCode": "STORE-002",
+  "returnStoreName": "University Campus",
   "startBatteryLevel": 85,
+  "estimatedReturnBattery": 70,
+  "electricityFeeEstimate": 2.50,
   "liabilityAccepted": true,
-  "electricityFeeEstimate": 2.50
+  "overtimeFeePer15Minutes": 1.50
 }
 ```
 
 - **Response (200 OK):**
-
-JSON
 
 JSON
 
@@ -688,8 +639,6 @@ JSON
 
 JSON
 
-JSON
-
 ```
 {
   "extraMinutes": 30
@@ -697,8 +646,6 @@ JSON
 ```
 
 - **Response (200 OK):**
-
-JSON
 
 JSON
 
@@ -723,8 +670,6 @@ JSON
 
 JSON
 
-JSON
-
 ```
 {
   "currentBatteryLevel": 78,
@@ -734,8 +679,6 @@ JSON
 ```
 
 - **Response (200 OK):**
-
-JSON
 
 JSON
 
@@ -763,8 +706,6 @@ JSON
 
 JSON
 
-JSON
-
 ```
 {
   "userId": 101,
@@ -775,8 +716,6 @@ JSON
 ```
 
 - **Response (200 OK):**
-
-JSON
 
 JSON
 
@@ -801,8 +740,6 @@ JSON
 - **Method:** `GET`
 - **Description:** List all issue reports for the admin dashboard.
 - **Response (200 OK):**
-
-JSON
 
 JSON
 
@@ -841,8 +778,6 @@ JSON
 
 JSON
 
-JSON
-
 ```
 {
   "code": 200,
@@ -866,8 +801,6 @@ JSON
 
 JSON
 
-JSON
-
 ```
 {
   "model": "Ninebot Max",
@@ -881,8 +814,6 @@ JSON
 ```
 
 - **Response (200 OK):**
-
-JSON
 
 JSON
 
@@ -907,7 +838,7 @@ JSON
 
 - **URL:** `/scooters/{scooterId}`
 - **Method:** `PUT`
-- **Request Body:** JSON
+- **Request Body:**
 
 JSON
 
@@ -923,7 +854,7 @@ JSON
 }
 ```
 
-- **Response (200 OK):** JSON
+- **Response (200 OK):**
 
 JSON
 
@@ -952,8 +883,6 @@ JSON
 
 JSON
 
-JSON
-
 ```
 {
   "status": "MAINTENANCE"
@@ -961,8 +890,6 @@ JSON
 ```
 
 - **Response (200 OK):**
-
-JSON
 
 JSON
 
@@ -985,7 +912,7 @@ JSON
 
 - **URL:** `/scooters/{scooterId}/maintenance-logs`
 - **Method:** `GET`
-- **Response (200 OK):** JSON
+- **Response (200 OK):**
 
 JSON
 
@@ -1014,8 +941,6 @@ JSON
 
 JSON
 
-JSON
-
 ```
 {
   "action": "Replaced rear brake",
@@ -1024,7 +949,7 @@ JSON
 }
 ```
 
-- **Response (200 OK):** JSON
+- **Response (200 OK):**
 
 JSON
 
@@ -1052,8 +977,6 @@ JSON
 
 JSON
 
-JSON
-
 ```
 {
   "status": "RESOLVED",
@@ -1061,7 +984,7 @@ JSON
 }
 ```
 
-- **Response (200 OK):** JSON
+- **Response (200 OK):**
 
 JSON
 
@@ -1087,7 +1010,7 @@ JSON
 
 - **URL:** `/pos/bookings`
 - **Method:** `GET`
-- **Response (200 OK):** JSON
+- **Response (200 OK):**
 
 JSON
 
@@ -1117,8 +1040,6 @@ JSON
 
 JSON
 
-JSON
-
 ```
 {
   "scooterId": 2,
@@ -1129,8 +1050,6 @@ JSON
 ```
 
 - **Response (200 OK):**
-
-JSON
 
 JSON
 
@@ -1158,8 +1077,6 @@ JSON
 
 JSON
 
-JSON
-
 ```
 {
   "email": "john@example.com" 
@@ -1167,8 +1084,6 @@ JSON
 ```
 
 - **Response (200 OK):**
-
-JSON
 
 JSON
 
@@ -1194,8 +1109,6 @@ JSON
 
 JSON
 
-JSON
-
 ```
 {
   "staffId": 99,
@@ -1206,8 +1119,6 @@ JSON
 ```
 
 - **Response (200 OK):**
-
-JSON
 
 JSON
 
@@ -1234,8 +1145,6 @@ JSON
 
 JSON
 
-JSON
-
 ```
 {
   "status": "COMPLETED"
@@ -1243,8 +1152,6 @@ JSON
 ```
 
 - **Response (200 OK):**
-
-JSON
 
 JSON
 
@@ -1276,11 +1183,10 @@ JSON
 | **404**  | Not Found (User, Scooter, or Booking ID invalid)             |
 | **500**  | Server error                                                 |
 
-## Common Scooter Status Values
-
 | **Status**      | **Description**                     |
 | --------------- | ----------------------------------- |
 | **AVAILABLE**   | Ready for rental                    |
 | **IN_USE**      | Currently rented by a user          |
 | **MAINTENANCE** | Temporarily offline / under repair  |
 | **LOW_BATTERY** | Battery below operational threshold |
+
