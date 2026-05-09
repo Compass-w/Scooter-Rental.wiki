@@ -1,7 +1,7 @@
 # Sprint 1 - Planning Meeting 8
 
 **Date:** 2026-03-15
-**Location:** 线下
+**Location:** offline
 
 **Attendance:**
 - [√] Sinan Wu (Scrum Master)
