@@ -37,3 +37,7 @@ Focus: Finalizing "Nice-to-have" features, UI polishing, System Testing, and Dep
 
 ## 🏁 Final Phase: Delivery & Reflection
 Focus: Final presentation preparation and team retrospective.
+
+*Record:* 
+* [[Spring4--Meeting 1]]
+* [[Spring4--Meeting 2]]
