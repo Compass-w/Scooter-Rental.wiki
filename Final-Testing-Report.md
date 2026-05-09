@@ -54,5 +54,5 @@ Expected Result: Since the ride has just started, the dashboard should display t
 Actual Result: The timer incorrectly displays "00:00:00" in a red text state. Furthermore, a red warning banner appears stating "Time's up — extend or end your ride now," which severely conflicts with the "Ride in Progress" status and the fact that the ride was just initiated.
 
 Evidence:
-<img width="1000" height="1862" alt="303f29d2985b2842a864780424d85789" src="https://github.com/user-attachments/assets/54041495-c194-4092-9701-3aecff985a33" />
+<img width="1000"  alt="303f29d2985b2842a864780424d85789" src="https://github.com/user-attachments/assets/54041495-c194-4092-9701-3aecff985a33" />
 
